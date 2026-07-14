@@ -1,0 +1,57 @@
+name: Deploy Duck Attorney to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Validate scenario links
+        run: node tools/validate.js
+
+      - name: Assemble static site
+        shell: bash
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -R Scenario Source _site/
+          touch _site/.nojekyll
+          test -f _site/Scenario/story.js
+          test -f _site/Scenario/day3.js
+          test -f _site/Source/Ui/TextBox_NameSlot.png
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload complete site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

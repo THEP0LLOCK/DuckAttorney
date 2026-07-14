@@ -3219,7 +3219,7 @@ window.SCENARIO_STORY = [
     "background": "assistant",
     "emotion": "playful",
     "text": "흠… 멋있잖아요!",
-    "nextStep": "trial3-15"
+    "nextStep": "trial3-14-1"
   },
   {
     "id": "trial3-14-1",
@@ -3591,16 +3591,16 @@ window.SCENARIO_STORY = [
     "emotion": "surprised",
     "text": "(갑자기 누구지? 저사람은?)",
     "bgm": null,
-    "nextStep": "trial3-attack"
+    "nextStep": "trial3-warning-judge"
   },
   {
-    "id": "trial3-shock-judge",
+    "id": "trial3-warning-judge",
     "type": "dialogue",
     "character": "judge",
     "background": "judge",
     "emotion": "surprised",
     "text": "누구죠? 착석해 주시길 바랍니다!",
-    "nextStep": "trial3-shock-defendant"
+    "nextStep": "trial3-attack"
   }, 
   {
     "id": "trial3-attack",
