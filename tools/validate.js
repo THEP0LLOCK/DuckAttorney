@@ -17,13 +17,15 @@ function load(rel) {
   vm.runInContext(code, sandbox, { filename: rel });
 }
 
-// 로드 순서: story.js(기본 증거/시나리오) → evidence.js(증거 병합) → day3.js(3일차 확장)
+// 로드 순서: diagrams.js(지목 도면) → story.js(기본 증거/시나리오) → evidence.js(증거 병합) → day3.js(3일차 확장)
+load("Scenario/diagrams.js");
 load("Scenario/story.js");
 load("Scenario/evidence.js");
 load("Scenario/day3.js");
 
 const story = sandbox.window.SCENARIO_STORY;
 const evidence = sandbox.window.SCENARIO_EVIDENCE;
+const diagrams = sandbox.window.SCENARIO_DIAGRAMS || {};
 
 const problems = [];
 const warn = [];
@@ -57,6 +59,21 @@ story.forEach((n) => {
   if (n.type === "evidencePrompt") {
     if (!n.correctEvidenceId) problems.push(`노드 "${id}": evidencePrompt 인데 correctEvidenceId 없음`);
     else if (!evidence[n.correctEvidenceId]) problems.push(`노드 "${id}": correctEvidenceId "${n.correctEvidenceId}" 가 증거 DB에 없음`);
+  }
+  if (n.type === "logic") {
+    const pieceIds = (n.pieces || []).map((p) => String(p.id));
+    if (pieceIds.length < 3) problems.push(`노드 "${id}": logic 인데 사고 조각이 ${pieceIds.length}개뿐 (오답 후보가 필요)`);
+    const pair = n.correctPair || [];
+    if (pair.length !== 2) problems.push(`노드 "${id}": logic 의 correctPair 는 2개여야 함 (현재 ${pair.length}개)`);
+    pair.forEach((p) => { if (!pieceIds.includes(String(p))) problems.push(`노드 "${id}": correctPair "${p}" 가 pieces 에 없음`); });
+    if (!n.successNextStep) problems.push(`노드 "${id}": logic 인데 successNextStep 없음`);
+  }
+  if (n.type === "pinpoint") {
+    const regionIds = (n.regions || []).map((r) => String(r.id));
+    if (!diagrams[n.diagram]) problems.push(`노드 "${id}": diagram "${n.diagram}" 가 SCENARIO_DIAGRAMS 에 없음`);
+    if (regionIds.length < 3) problems.push(`노드 "${id}": pinpoint 인데 지목 영역이 ${regionIds.length}개뿐`);
+    if (!regionIds.includes(String(n.correctRegionId))) problems.push(`노드 "${id}": correctRegionId "${n.correctRegionId}" 가 regions 에 없음`);
+    if (!n.successNextStep) problems.push(`노드 "${id}": pinpoint 인데 successNextStep 없음`);
   }
   (n.statements || []).forEach((s) => {
     if (s.contradictEvidenceId && !evidence[s.contradictEvidenceId]) {
