@@ -103,6 +103,8 @@ migrations.forEach((m) => {
 const start = String(story[0].id);
 const seen = new Set([start]);
 const queue = [start];
+// gameOver(유죄/BAD END) 노드는 정적 링크가 아니라 목숨 소진 시 런타임(GUILTY_NODE_ID)으로 진입하므로 도달 가능으로 간주한다.
+story.forEach((n) => { if (n.gameOver) { const id = String(n.id); if (!seen.has(id)) { seen.add(id); queue.push(id); } } });
 while (queue.length) {
   const cur = byId.get(queue.shift());
   if (!cur) continue;

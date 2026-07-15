@@ -39,32 +39,12 @@
       description: "최상층 점검용 발판에서 촬영된 결속 매듭. 작업 끝과 교차 방향이 일반적인 오른손 매듭의 반대이다.",
       detail: "현장 감식 결과, 작업 끝이 왼쪽으로 빠지고 감김이 역방향으로 교차한다. 왼손으로 장력을 유지하며 묶을 때 자연스럽게 생기는 형태다."
     },
-    keyLog: {
-      id: "keyLog",
-      name: "기계실 열쇠 관리 대장",
-      icon: "🔑",
-      description: "정식 기계실 열쇠 두 개는 모두 관리실에 있었으며 대출 기록은 없다."
-    },
-    witnessAttendance: {
-      id: "witnessAttendance",
-      name: "송진규 법원 출입 기록",
-      icon: "📛",
-      description: "송진규는 사건 당일 오전 8시 12분 법원에 들어왔다. 그러나 어떤 사건에도 증인·방문 등록은 남기지 않았다.",
-      detail: "정식 절차 없이 들어왔다는 것은, 그가 법원에 온 목적을 아무도 알지 못했다는 뜻이다."
-    },
     witnessRoomVideo: {
       id: "witnessRoomVideo",
       name: "법원 로비 CCTV 영상",
       icon: "📹",
       description: "오전 8시 12분, 송진규는 의식이 뚜렷한 채 혼자 법원에 들어와 누군가를 뒤쫓듯 발걸음을 옮긴다.",
       detail: "그의 시선이 향하는 앞쪽 인물은 화면 밖이라 잡히지 않는다."
-    },
-    preInterview: {
-      id: "preInterview",
-      name: "송진규의 추적 수첩",
-      icon: "🗒️",
-      description: "송진규가 계곡 사건 뒤 살아 있는 손진명을 추적하며 은신처와 오늘의 동선까지 적어둔 개인 수첩. 시신에서 회수됐다.",
-      detail: "마지막 장에는 '오늘, 그가 법원에 간다'는 메모가 있다. 이 목적을 아는 사람은 손진규 본인과, 뒤쫓긴 당사자뿐이다."
     },
     duplicateKey: {
       id: "duplicateKey",
@@ -151,20 +131,21 @@
     emotion: "normal",
     text: "[3일차]\n[2026년 7월 6일 오전 9시 45분 - 덕몽어스 제1 재판소 대기실]",
     bgm: "intro",
+    autosave: true,
     nextStep: "d3-pre-01"
   });
   delete bridge.gameOver;
 
   addSequence("d3-pre", [
     ["defense", "(첫 재판이… 어쩌다 이렇게까지 커진 거지.)", { background: "lobby", bgm: "prelude" }],
-    ["assistant", "(낙서 중) 야, 너 긴장한 얼굴 개웃겨서 그리는 중임 ㅇㅅㅇ", { background: "lobby", emotion: "playful" }],
-    ["defense", "이 와중에 낙서가 나오냐;;", { background: "lobby" }],
+    ["assistant", "야, 너 지금 긴장한 얼굴 개웃김 ㅇㅅㅇ 사진이라도 찍어둘까?", { background: "lobby", emotion: "playful" }],
+    ["defense", "이 와중에 그게 나오냐;;", { background: "lobby" }],
     ["defense", "명호한테 병문안 문자 보냈는데 안 읽어.", { background: "lobby" }],
     ["assistant", "뭐, 중요한가?", { background: "lobby", emotion: "playful" }],
     ["narrator", "정호연이 면회 대기석에서 고개를 든다.", { background: "lobby" }],
     ["defendant", "동우야. 나… 오늘은 그냥 인정할까 해.", { background: "lobby", emotion: "guilt" }],
     ["defense", "뭐?", { background: "lobby", emotion: "surprised" }],
-    ["defendant", "어제 진규 형 얘기까지 나오고… 다 지쳤어. 상해 정도면 집행유예라며. 그거면 된 거 아니야?", { background: "lobby", emotion: "guilt" }],
+    ["defendant", "어제 진규 얘기까지 나오고… 다 지쳤어. 상해 정도면 집행유예라며. 그거면 된 거 아니야?", { background: "lobby", emotion: "guilt" }],
     ["defense", "(…나에게 온 의뢰는 '정호연의 무죄를 증명해라'였다. 적당한 유죄가 아니라.)", { background: "lobby" }],
     ["defense", "안 돼. 오늘 하루만 나 믿어.", { background: "lobby", emotion: "determined" }],
     ["assistant", "근데 너 그 봉투는 뭐냐? 아까부터 품에 꼭 넣고 다니네.", { background: "lobby", emotion: "serious" }],
@@ -172,7 +153,7 @@
     ["assistant", "너 그런 감성 있는 애였냐;; 근데 그 봉투 좀 두껍지 않냐?", { background: "lobby", emotion: "playful" }],
     ["defense", "긴장해서 그렇게 보이는 거야. 들어가자.", { background: "lobby" }],
     ["police", "오늘부터 전원 소지품 검사임다!! 어제 같은 일은 두 번 없슴다!!!", { background: "lobby", emotion: "report", sound: "doorOpen" }],
-    ["police", "아, 그리고 어제 엘리베이터 고장이랑 습격 건 때문에, 어제자 시설 점검표랑 보안검색 기록을 사건 자료로 같이 넘겨받았슴다. 일단 챙겨두십쇼.", { background: "lobby", emotion: "report" }],
+    ["police", "아, 그리고 어제 엘리베이터 고장이랑 습격 건이 이 사건과 엮이면서, 어제자 시설 점검표랑 보안검색 기록도 정식 증거로 편입됐슴다. 변호인도 법정에서 열람·제시할 수 있으니 챙겨두십쇼.", { background: "lobby", emotion: "report" }],
     ["narrator", "[증거 획득 — 엘리베이터 정기점검표]", { background: "lobby", sound: "evidenceGained", evidenceGain: "elevatorInspection" }],
     ["narrator", "[증거 획득 — 보안검색 하중 기록]", { background: "lobby", sound: "evidenceGained", evidenceGain: "securityWeightLog" }],
     ["assistant", "무슨 점검표를 이렇게까지… 뭐, 부적이나 하나 더 생겼다 치지 ㅇㅅㅇ", { background: "lobby", emotion: "playful" }]
@@ -219,43 +200,7 @@
     ["defense", "(그리고 자살했더라도 시체가 보이지 않는 건…)", { bgm: "decision" }],
     ["prosecutorAlt", "자, 슬슬 여기까지 합시다;; 반수 공부하러 가야 한다고;;", { bgm: "decision" }],
     ["defense", "여기서 반드시 밝혀내야만 해… 송진규의 죽음에 담긴 진실을!", { emotion: "determined", bgm: "decision" }]
-  ], "d3-memory-choice");
-
-  story.push(choice("d3-memory-choice", "defense", "송진규의 행방과 관련 있는 기억은?", [
-    { label: "한승원의 갑작스러운 휴정", nextStep: "d3-memory-wrong1-01" },
-    { label: "엘리베이터의 과적 경고", nextStep: "d3-memory-correct-01", effect: "objection" },
-    { label: "이명호 검사의 습격", nextStep: "d3-memory-bad3-01" },
-    { label: "계곡", nextStep: "d3-memory-bad4-01" },
-    { label: "송진규는 자살했다", nextStep: "d3-memory-bad5-01" }
-  ], { bgm: "decision" }));
-
-  addSequence("d3-memory-wrong1", [
-    ["defense", "재판장님이 자꾸 담배를 피우러 나간 건… 시체 냄새를 숨기기 위해서?! 범인은 한승원, 바로 당신이야!!!!", { emotion: "objection", enterEffect: "objection" }],
-    ["judge", "변호인! 제 니코틴 의존을 살인사건으로 키우지 마십시오! 증거는 있습니까?", { emotion: "angry" }],
-    ["assistant", "동우야, 저건 그냥 중독이야.", { emotion: "serious" }],
-    ["defense", "이런! 다시 하겠습니다!", { emotion: "surprised" }]
-  ], "d3-memory-choice");
-
-  addSequence("d3-memory-bad3", [
-    ["defense", "이명호 검사의 습격과 관련이 있던 것입니다!!!", { emotion: "determined" }],
-    ["assistant", "근데 어떻게?", { emotion: "serious" }],
-    ["prosecutorAlt", "뭐, 송진규가 습격이라도 하고 자살이라도 한 건가? 더 들을 가치도 없군요."],
-    ["judge", "그렇다면 판결하겠습니다.", { emotion: "angry", sound: "impact" }]
-  ], "d3-bad-end");
-
-  addSequence("d3-memory-bad4", [
-    ["defense", "바로 계곡, 즉 장소와 연관이 있었던 겁니다."],
-    ["judge", "어디가 연관이 있죠?", { emotion: "think" }],
-    ["defense", "풍경이 너무 아름다워서 자살한 것입니다!!!!", { emotion: "determined" }],
-    ["prosecutorAlt", "그 발언과 함께 판결도 다이빙할 수 있겠군요.", { emotion: "dismissive" }]
-  ], "d3-bad-end");
-
-  addSequence("d3-memory-bad5", [
-    ["defense", "바로 자살입니다."],
-    ["assistant", "헉!!! 동우야, 드디어 미쳤구나!", { emotion: "shocked" }],
-    ["prosecutorAlt", "네, 자살이라고요. 인정하니 편하네요."],
-    ["judge", "그럼 판결하겠습니다.", { emotion: "angry", sound: "impact" }]
-  ], "d3-bad-end");
+  ], "d3-memory-correct-01");
 
   story.push({
     id: "d3-bad-end",
@@ -317,8 +262,8 @@
 
   story.push(choice("d3-what-choice", "defense", "어제부터 이 엘리베이터에 얹혀 있던, 성인 한 사람 몫의 무게 — 그 정체는?", [
     { label: "실종된 송진규의 시신", nextStep: "d3-what-correct-01", effect: "objection" },
-    { label: "누군가 객실 밖에 둔 무거운 짐", nextStep: "d3-what-wrong1-01" },
-    { label: "빠져나온 엘리베이터 균형추", nextStep: "d3-what-wrong2-01" }
+    { label: "누군가 객실 밖에 둔 무거운 짐", nextStep: "d3-what-wrong1-01", wrong: true },
+    { label: "빠져나온 엘리베이터 균형추", nextStep: "d3-what-wrong2-01", wrong: true }
   ], { bgm: "decision" }));
 
   addSequence("d3-what-wrong1", [
@@ -388,7 +333,7 @@
     ["police", "…변호인 말이 맞았슴다.", { emotion: "sweating", bgm: "trial" }],
     ["police", "송진규 씨임다. …이 법원 엘리베이터 케이지 위에서.", { emotion: "report", bgm: "trial" }],
     ["gallery", "<대소란!!!!>", { sound: "shock", bgm: "trial" }],
-    ["defendant", "진규 형이… 어째서…!!", { emotion: "fear", bgm: "trial" }],
+    ["defendant", "진규가… 어째서…!!", { emotion: "fear", bgm: "trial" }],
     ["defense", "(역시… 2일차의 그 '정원 초과'. 그때 이미 진규 씨는 우리 머리 위에 있었던 거야…!)", { emotion: "surprised", bgm: "trial" }],
     ["police", "시설팀이 확인했슴다. 시신은 케이지 상부 프레임에 걸쳐 있었고 케이지가 움직일 때마다 무게도 같이 실리고 있었슴다.", { emotion: "report", bgm: "trial" }],
     ["police", "그리고… 현장 감식반이 시신 상태도 넘겨왔슴다. 몸에 줄로 묶였던 자국이 선명하고, 상부 점검 발판에서 매듭 사진도 확보했슴다. 일단 기록에 넣어두겠슴다.", { emotion: "report", bgm: "trial" }],
@@ -428,7 +373,7 @@
     ["prosecutor", "내가 가져온 건 여기까지다. 그 뒤까지 떠먹여 줄 생각은 없어.", { emotion: "dismissive", bgm: "trial" }],
     ["narrator", "명호의 옆구리 붕대에 피가 번진다.", { background: "prosecutor", bgm: null }],
     ["police", "검사님, 이거 퇴원이 아니라 탈출 아님까?!", { emotion: "surprised", bgm: null }],
-    ["prosecutor", "의사가 겁이 많아서 그렇다.", { emotion: "dismissive", bgm: null }],
+    ["prosecutor", "그렇다고 볼 수 있지.", { emotion: "dismissive", bgm: null }],
     ["narrator", "명호가 한 걸음 내딛다가 검사석을 짚는다.", { background: "prosecutor", bgm: null }],
     ["judge", "전혀 그렇게 안 보입니다! 법정 경위, 이 검사를 병원으로 돌려보내세요!", { emotion: "angry", bgm: null }],
     ["prosecutor", "김동우.", { bgm: null }],
@@ -452,7 +397,10 @@
     ["defense", "(숨길 생각이 없어. 스스로 이 법정에 모습을 드러냈다.)", { bgm: "trial" }],
     ["victim", "내 죽음을 둘러싼 재판이라면서? 당사자 진술은 들어야 공평하지 않겠어?", { bgm: "trial" }],
     ["judge", "우선 신원부터—", { bgm: "trial" }],
-    ["police", "지문 확인됐슴다. 진짜 손진명 맞슴다!", { emotion: "report", bgm: "trial" }],
+    ["police", "지문 조회하겠슴다. 오른손 검지 대주십쇼… 어? 인식이 안 됨다?", { emotion: "report", bgm: "trial" }],
+    ["police", "등록된 지문이랑 안 맞슴다. 이 사람… 진짜 손진명 맞슴까?", { emotion: "sweating", bgm: "trial" }],
+    ["victim", "왼손이다. 난 왼손잡이라, 지문도 왼손으로 등록했지.", { bgm: "trial" }],
+    ["police", "아… 왼손 검지, 확인됐슴다! 진짜 손진명 맞슴다!", { emotion: "report", bgm: "trial" }],
     ["judge", "살아 계셨다면 왜 지금까지 나타나지 않은 겁니까?!", { emotion: "surprised", bgm: "trial" }],
     ["victim", "송진규가 날 죽이려 했으니까.", { emotion: "anger", bgm: "trial" }],
     ["gallery", "<술렁!!>", { bgm: "trial" }],
@@ -542,102 +490,108 @@
 
   addSequence("d3-t4", [
     ["police", "송진규 씨 신원과 동선을 확인했슴다! 사건 당일 오전 8시 12분, 법원 정문으로 제 발로 걸어 들어왔슴다!", { emotion: "report" }],
-    ["police", "그런데 이상함다. 어떤 사건에도 증인·방문 등록이 없슴다. 뭐 하러 왔는지 기록이 통째로 없는 검다!", { emotion: "report" }],
-    ["narrator", "[증거 획득 — 송진규 법원 출입 기록]", { sound: "evidenceGained", evidenceGain: "witnessAttendance" }],
+    ["police", "로비 CCTV, 긴급 검시 보고, 그리고 시신이 걸려 있던 상부 점검구 잠금 구조 도면까지 한꺼번에 넘기겠슴다. 필요한 건 알아서 골라 쓰십쇼.", { emotion: "report" }],
     ["narrator", "[증거 획득 — 법원 로비 CCTV 영상]", { sound: "evidenceGained", evidenceGain: "witnessRoomVideo" }],
     ["narrator", "[증거 획득 — 송진규 긴급 검시 보고]", { sound: "evidenceGained", evidenceGain: "emergencyAutopsy" }],
-    ["narrator", "[증거 획득 — 기계실 열쇠 관리 대장]", { sound: "evidenceGained", evidenceGain: "keyLog" }],
-    ["police", "그리고 시신이 걸려 있던 상부 점검구, 그 잠금 구조 도면도 확보했슴다. 이거… 좀 특이함다.", { emotion: "report" }],
     ["narrator", "[증거 획득 — 상부 점검구 잠금 구조 도면]", { sound: "evidenceGained", evidenceGain: "lockStructure" }],
-    ["defense", "(등록도 없이 제 발로 들어온 송진규 씨. 대체 무엇 때문에 이 법원에 온 걸까.)"],
-    ["victim", "…나를 쫓아온 거다.", { emotion: "anger" }],
-    ["defense", "당신을?", { emotion: "surprised" }],
-    ["victim", "그 자식은 내가 살아 있다는 걸 눈치채고 계속 따라붙었어. 오늘도 날 미행해 이 법원까지 들어왔지.", { emotion: "anger" }],
-    ["victim", "놈은 계곡에서 쓴 것과 같은 혼합 진정제를 갖고 있었고, 기계실 열쇠까지 복제해 뒀더군. 복도에서 날 협박하다가, 스스로 그 약을 마시고 승강로로 뛰어내린 거다.", { bgm: "trial" }],
-    ["defense", "(약물도, 복제 열쇠도 전부 우리 쪽 증거인데 — 진명은 그 주인을 죽은 송진규로 바꿔버렸다.)", { bgm: "decision" }],
-    ["defense", "(그리고 더 이상해. 송진규 씨가 왜 이 법원에 왔는지 아는 사람은, 이 법정에서 손진명 당신 하나뿐이야.)", { bgm: "decision" }],
-    ["defense", "송진규 씨가 '스스로' 죽었다는 그 시나리오엔, 채워지지 않는 빈칸이 둘 있습니다. 그 빈칸을 증거로 메우겠습니다.", { emotion: "determined", bgm: "decision" }]
-  ], "d3-proof1-prompt");
+    ["victim", "뭘 그리 뒤적이나. 답은 간단해.", { emotion: "dismissive" }],
+    ["victim", "송진규는 계곡 때부터 날 노리고 따라붙던 놈이다. 오늘도 날 미행해 이 법원까지 기어들어왔지.", { emotion: "anger" }],
+    ["victim", "복도에서 날 협박하다 겁을 먹었는지, 제 손으로 약을 털어넣고 승강로로 뛰어내렸다. 자업자득이야.", { bgm: "trial" }],
+    ["prosecutorAlt", "거참 깔끔하네. 미행하던 놈이 제 발로 왔다가 제 손으로 죽었다 — 자살, 종결. 이견 있습니까?", { emotion: "point", bgm: "trial" }],
+    ["defense", "(그럴듯하게 들린다. 하지만 저 '자살'이라는 그림은, 스스로는 버티지 못하는 대목에서 무너진다. 하나씩 들이민다.)", { emotion: "determined", bgm: "decision" }]
+  ], "d3-t4-p1-prompt");
 
+  // 떠먹여주기 제거: 프롬프트는 '무너뜨릴 손진명의 주장'만 지목하고, 정답 서류는 언급하지 않는다.
+  // 증거 세 개를 한꺼번에 지급해 두고, 인벤토리에서 스스로 골라 손진명의 자살 시나리오를 무너뜨리게 한다.
   story.push(evidencePrompt(
-    "d3-proof1-prompt", "defense",
-    "첫 번째 빈칸 — 송진규 씨가 사망 직전 스스로 움직일 수 없는 상태였음을 증명할 증거를 제시하라.",
-    "emergencyAutopsy", "d3-proof1-correct-01",
-    { failText: "이준성: \"…그게 뭘 증명한다는 거죠? 제 시간을요?\"", bgm: "decision" }
+    "d3-t4-p1-prompt", "defense",
+    "'제 손으로 약을 털어넣고 뛰어내렸다'라. — 그 손이 정말 스스로 움직일 수 있는 상태였는지부터 답하시죠.",
+    "emergencyAutopsy", "d3-t4-p1-correct-01",
+    { failText: "이준성이 라이터를 딸깍인다. \"…그래서 그게 지금 무슨 상관인데요?\"", bgm: "decision" }
   ));
 
-  addSequence("d3-proof1-correct", [
+  addSequence("d3-t4-p1-correct", [
     ["defense", "긴급 검시 보고입니다!", { emotion: "objection", enterEffect: "objection", bgm: "cornered" }],
-    ["defense", "검시 결과, 송진규의 혈중에서는 계곡 물병과 똑같은 두 성분이 똑같은 4 대 1 비율로 검출됐습니다!", { bgm: "cornered" }],
-    ["police", "송진규 씨가 마지막으로 목격된 복도 쓰레기통에서 그가 쓴 종이컵도 회수했슴다! 컵 가장자리의 타액 DNA가 일치함다!", { emotion: "report", bgm: "cornered" }],
-    ["defense", "그 종이컵에서도 같은 두 성분이 4 대 1 비율로 검출됐습니다. 송진규 씨도 정호연과 마찬가지로 약물이 섞인 물을 마신 겁니다!", { bgm: "cornered" }],
-    ["defense", "송진규는 사망하기 최소 10분 전부터 약물로 의식을 잃은 상태였습니다!", { emotion: "determined", bgm: "cornered" }],
-    ["defense", "(의식이 없었던 사람이 어떻게 그 점검구 안에서 발견됐나. 남은 빈칸은 그 '문'이야.)", { bgm: "decision" }]
-  ], "d3-proof2-prompt");
+    ["defense", "송진규 씨의 혈중에서, 계곡 물병과 똑같은 두 성분이 똑같은 4 대 1 비율로 검출됐습니다.", { bgm: "cornered" }],
+    ["police", "복도 쓰레기통에서 회수한 종이컵, 타액 DNA가 송진규 씨와 일치함다! 그 컵에서도 같은 4 대 1이 나왔슴다!", { emotion: "report", bgm: "cornered" }],
+    ["defense", "그는 사망 최소 10분 전부터 이 약물로 의식을 잃은 상태였습니다. 스스로 걸어가 뛰어내리기는커녕, 제 발로 서 있을 수조차 없었죠!", { emotion: "determined", bgm: "cornered" }],
+    ["victim", "…누군가 옮겼다 치자. 그렇다고 자살이 아니라는 법은 없지.", { emotion: "anger", bgm: "cornered" }],
+    ["defense", "(좋아. 그럼 그가 '발견된 상태' 그 자체를 들이민다.)", { bgm: "decision" }]
+  ], "d3-t4-p2-prompt");
 
   story.push(evidencePrompt(
-    "d3-proof2-prompt", "defense",
-    "두 번째 빈칸 — 송진규 씨가 '스스로' 그 점검구에 갇혀 죽는 것이 불가능했음을 증명할 증거를 제시하라.",
-    "lockStructure", "d3-proof2-correct-01",
-    { failText: "손진명이 코웃음을 친다. \"그걸로 뭘 막겠다는 거지?\"", bgm: "decision" }
+    "d3-t4-p2-prompt", "defense",
+    "설령 제 발로 뛰어들었다 칩시다. 그렇다면 그가 '발견된 상태' 자체가 자살이라는 말과 정면으로 어긋납니다. 그 증거를 제시하시죠.",
+    "lockStructure", "d3-t4-p2-correct-01",
+    { failText: "손진명이 코웃음을 친다. \"어긋나긴 뭐가 어긋나. 말을 해야 알지.\"", bgm: "decision" }
   ));
 
-  addSequence("d3-proof2-correct", [
+  addSequence("d3-t4-p2-correct", [
     ["defense", "상부 점검구 잠금 구조 도면입니다!", { emotion: "objection", enterEffect: "objection", bgm: "cornered" }],
-    ["defense", "이 점검구는 걸쇠가 바깥쪽에만 달려 있습니다. 안으로 들어간 사람은 절대로 스스로 문을 잠글 수 없는 구조입니다.", { bgm: "cornered" }],
+    ["defense", "이 점검구는 걸쇠가 바깥쪽에만 달려 있습니다. 안으로 들어간 사람은 결코 스스로 문을 잠글 수 없죠.", { bgm: "cornered" }],
     ["defense", "그런데 시신이 발견됐을 때, 그 문은 '바깥에서' 잠겨 있었습니다.", { emotion: "determined", bgm: "cornered" }],
-    ["narrator", "[논리 완성]\n긴급 검시 보고: 의식불명 → 자력 이동 불가능\n잠금 구조: 안에서는 잠글 수 없음 + 발견 당시 문은 바깥에서 잠겨 있었음\n→ 누군가 바깥에서 송진규 씨를 가두고 문을 잠갔다.", { bgm: "cornered", sound: "realization" }],
-    ["defense", "의식을 잃은 사람이 스스로 걸어 들어가, 바깥에서만 잠기는 문을 안에서 잠그고 뛰어내린다? 절대 불가능합니다. 이건 자살이 아닙니다!", { emotion: "objection", bgm: "cornered" }],
-    ["victim", "누군가 옮기고 잠갔겠지. 그게 나라는 증거는 없어.", { emotion: "anger", bgm: "cornered" }],
-    ["defense", "바깥에서 그 문을 잠그려면 기계실 열쇠가 필요합니다. 그런데 정식 열쇠 두 개는 대출 기록도 없이 관리실에 그대로 있었죠.", { bgm: "cornered" }],
-    ["defense", "즉 범인은 '복제 열쇠'를 가진 사람입니다. 그리고 오늘 송진규 씨가 이 법원에 온 것을 아는 유일한 사람 — 그를 미행 대상으로 삼았던 당신입니다!", { emotion: "determined", bgm: "cornered" }],
-    ["victim", "…뒤따라온 것과, 문을 잠근 것과, 죽인 것은 전부 다른 얘기다.", { emotion: "anger", bgm: "cornered" }],
-    ["defense", "(맞아. 아직 '복제 열쇠를 가진 사람'과 '손진명'을 직접 잇는 물증이 없어. 그건 반드시 손에 넣는다.)", { bgm: "decision" }],
-    ["victim", "네가 가진 건 조각뿐이야. 조각을 아무리 많이 쌓아도 살인 장면이 되진 않아.", { bgm: "decision" }],
-    ["defense", "그렇다면 당신이 직접 마지막 조각을 놓게 하겠습니다.", { emotion: "determined", bgm: "decision" }]
+    ["gallery", "<웅성웅성>", { bgm: "cornered" }],
+    ["defense", "의식을 잃은 사람이, 바깥에서만 잠기는 문 안에 스스로 걸어 들어가 스스로 잠근다? 자살로는 절대 설명되지 않습니다. 누군가 그를 넣고, 바깥에서 잠갔습니다!", { emotion: "objection", bgm: "cornered" }],
+    ["victim", "그 '누군가'가 나라는 증거는 어디 있지.", { emotion: "anger", bgm: "cornered" }],
+    ["defense", "그 사람은 적어도, 오늘 송진규 씨가 이 건물 안에 있다는 걸 알던 자여야 합니다.", { bgm: "cornered" }],
+    ["defense", "(송진규 본인의 행적이, 그걸 알던 사람이 누구였는지 가리키고 있어.)", { bgm: "decision" }]
+  ], "d3-t4-p3-prompt");
+
+  story.push(evidencePrompt(
+    "d3-t4-p3-prompt", "defense",
+    "송진규 씨가 오늘 이 법원에 나타난 것이 결코 우연이 아니었음을 — 그 자신의 행적으로 증명하시죠.",
+    "witnessRoomVideo", "d3-t4-p3-correct-01",
+    { failText: "이준성: \"우연이 아니면 뭡니까. 그림이라도 그려 주시죠.\"", bgm: "decision" }
+  ));
+
+  addSequence("d3-t4-p3-correct", [
+    ["defense", "법원 로비 CCTV 영상입니다!", { emotion: "objection", enterEffect: "objection", bgm: "cornered" }],
+    ["defense", "오전 8시 12분. 송진규 씨는 의식이 또렷한 채 혼자 들어와, 앞선 누군가를 뒤쫓듯 걸어갑니다. 시선이 향한 대상은 화면 밖이지만, 저건 분명한 미행입니다.", { bgm: "cornered" }],
+    ["police", "그리고 이상함다. 어떤 사건에도 증인·방문 등록이 없슴다. 정식 절차 하나 없이, 오직 한 사람을 쫓으려고 몰래 들어온 검다.", { emotion: "report", bgm: "cornered" }],
+    ["defense", "공식 목적도 없이 오직 한 사람을 뒤쫓아 들어왔다 — 그렇다면 오늘 송진규 씨가 이 건물에 있다는 걸 아는 사람은 단 하나. 그에게 미행당한 당신뿐입니다, 손진명!", { emotion: "determined", bgm: "cornered" }],
+    ["victim", "…….", { emotion: "fear", bgm: "cornered" }],
+    ["defense", "(자살은 무너졌다. 남은 건 '어떻게'야. 그 방법을, 이 사람 입으로 직접 잇게 만든다.)", { bgm: "decision" }]
   ], "d3-t5-01");
 
   addSequence("d3-t5", [
-    ["defense", "재판장님. 송진규 씨의 시신에서 나온 물건을 봐야겠습니다.", { bgm: "trial" }],
-    ["police", "시신 안주머니에서 봉인된 수첩이 하나 나왔슴다! 검안하며 처음 꺼낸 거라, 아직 아무도 내용은 못 봤슴다!", { emotion: "report", bgm: "trial" }],
-    ["defense", "봉인된 안주머니에서 방금 처음 나온 수첩입니다. 이 법정의 누구도 그 안에 뭐가 적혔는지 알 수 없죠. 손진명 씨, 당신도 마찬가지입니다.", { emotion: "determined", bgm: "cornered" }],
-    ["victim", "당연하지. 난 그 자식 몸에 손끝 하나 안 댔어. 그 수첩 근처에도 안 갔다.", { emotion: "anger", bgm: "cornered" }],
-    ["defense", "그렇습니까? 그럼 — 저 수첩엔 대체 뭐가 적혀 있을 것 같습니까?", { bgm: "cornered" }],
-    ["victim", "흥, 뻔하지. 내 은신처랑, 오늘 내 동선이나 잔뜩 적혀 있겠지. 그딴 걸로 날 잡겠다고?", { emotion: "dismissive", bgm: "cornered" }],
+    ["defense", "재판장님. 바깥에서만 잠기는 그 점검구를 잠그려면, 기계실 열쇠가 필요합니다.", { bgm: "trial" }],
+    ["defense", "손진명 씨. 나는 당신이 그 열쇠에 손댔다고 봅니다.", { emotion: "determined", bgm: "cornered" }],
+    ["victim", "허, 억지도 정도껏 부려라. 정식 열쇠 두 개는 오늘 아침에도 둘 다 경비실에 얌전히 걸려 있었어. 하나도 자리를 뜬 적 없다.", { emotion: "dismissive", bgm: "cornered" }],
+    ["defense", "…오늘 아침에도, 두 개 다 경비실에 그대로 있었다고요?", { bgm: "cornered" }],
+    ["victim", "그래. 대출 기록조차 없지. 그러니 그 문을 정식 열쇠로 잠글 수 있었던 사람은 아무도 없다 — 나를 포함해서.", { emotion: "anger", bgm: "cornered" }],
     ["narrator", "법정이 순간, 얼어붙는다.", { bgm: null, sound: "realization" }],
     ["assistant", "(어… 방금, 뭔가 이상하지 않았어?)", { emotion: "serious", bgm: null }],
-    ["defense", "(그래. 근처에도 안 갔다던 사람이 — 아무도 펼치지 않은 그 수첩의 '내용'을 방금 말했어.)", { emotion: "surprised", bgm: "decision" }]
+    ["defense", "(그래. 현장 근처에도 안 갔다던 사람이 — 오늘 아침 경비실 열쇠 두 개의 상태를, 제 눈으로 확인한 것처럼 말했어.)", { emotion: "surprised", bgm: "decision" }]
   ], "d3-t5-slip");
 
   story.push(choice("d3-t5-slip", "defense", "손진명의 방금 그 말에서 드러난, 결정적인 모순은?", [
-    { label: "'근처에도 안 갔다'면서, 개봉도 안 된 수첩의 내용을 알고 있다", nextStep: "d3-t5-slip-correct-01", effect: "objection" },
-    { label: "자신에게 은신처가 있다는 걸 스스로 인정했다", nextStep: "d3-t5-slip-wrongA-01" },
-    { label: "송진규가 자신을 추적했다는 걸 인정했다", nextStep: "d3-t5-slip-wrongB-01" }
+    { label: "'근처에도 안 갔다'면서, 오늘 아침 경비실 열쇠 두 개의 상태를 직접 확인한 듯 말한다", nextStep: "d3-t5-slip-correct-01", effect: "objection" },
+    { label: "송진규가 자신을 추적했다는 걸 인정했다", nextStep: "d3-t5-slip-wrongA-01", wrong: true },
+    { label: "자신에게 은신처가 있다는 걸 스스로 인정했다", nextStep: "d3-t5-slip-wrongB-01", wrong: true }
   ], { bgm: "decision" }));
 
   addSequence("d3-t5-slip-wrongA", [
-    ["assistant", "은신처가 있다는 건 아까 스스로 인정한 얘기잖아. 새로울 게 없어.", { emotion: "serious", bgm: "decision" }],
+    ["assistant", "송진규가 쫓아왔다는 건 아까 저 사람이 스스로 한 얘기잖아. 새로울 게 없어.", { emotion: "serious", bgm: "decision" }],
     ["defense", "(그거 말고, '방금 저 사람만 알 수 있었던 것'을 짚어야 해.)", { emotion: "surprised", bgm: "decision" }]
   ], "d3-t5-slip");
 
   addSequence("d3-t5-slip-wrongB", [
-    ["assistant", "송진규가 쫓아왔다는 것도 이미 나온 얘기야. 그게 아니라 — 저 수첩 말이야.", { emotion: "serious", bgm: "decision" }]
+    ["assistant", "은신처 얘기도 이미 나온 거야. 그게 아니라 — 방금 그 '열쇠' 말이야.", { emotion: "serious", bgm: "decision" }]
   ], "d3-t5-slip");
 
   addSequence("d3-t5-slip-correct", [
-    ["defense", "당신은 방금 '수첩 근처에도 안 갔다'고 했습니다. 그런데 그 안에 '은신처와 오늘의 동선'이 적혀 있다는 걸 알고 있죠.", { emotion: "objection", enterEffect: "objection", bgm: "cornered" }],
-    ["defense", "봉인된 채, 방금 처음 개봉된 수첩입니다. 근처에도 안 간 사람이 그 내용을 알 방법은 — 단 하나뿐입니다.", { emotion: "determined", bgm: "cornered" }],
+    ["defense", "당신은 방금 '오늘 아침에도 열쇠 두 개가 경비실에 그대로 있었다'고 단언했습니다.", { emotion: "objection", enterEffect: "objection", bgm: "cornered" }],
+    ["defense", "현장 근처에도 가지 않았다던 사람이, 어떻게 오늘 아침 경비실 열쇠의 상태를 제 눈으로 본 것처럼 압니까?", { emotion: "determined", bgm: "cornered" }],
     ["victim", "그, 그건…", { emotion: "surprised", bgm: "cornered" }],
-    ["police", "수첩 개봉했슴다! …진짜로 마지막 장에 '오늘, 그가 법원에 간다'라고 적혀 있슴다! 변호인 말이 정확함다!", { emotion: "report", sound: "realization", bgm: "cornered" }],
-    ["narrator", "[증거 획득 — 송진규의 추적 수첩]", { sound: "evidenceGained", evidenceGain: "preInterview", bgm: "cornered" }],
-    ["defense", "당신은 이 수첩을 직접 펼쳐 봤습니다. 약물로 의식을 잃은 송진규 씨의 몸을, 그 안주머니 봉인까지 뜯어 뒤진 겁니다!", { emotion: "objection", bgm: "cornered" }],
+    ["defense", "직접 경비실에 가서 확인했기 때문입니다. 정식 열쇠 두 개가 제자리에 그대로 있는 걸, 두 눈으로 본 사람만 그렇게 말할 수 있죠.", { bgm: "cornered" }],
+    ["police", "확인했슴다! 오늘 아침 경비실 출입 기록에, 손진명 씨 인상착의의 남자가 잠깐 들렀다 나간 게 찍혀 있슴다!", { emotion: "report", sound: "realization", bgm: "cornered" }],
     ["gallery", "<대소란!!!!!>", { bgm: "cornered" }],
-    ["victim", "…약에 취해 쓰러진 걸 확인하려다, 눈에 띄어서 봤을 뿐이다.", { bgm: "cornered" }],
-    ["defense", "그렇다면 당신은, 약물로 의식을 잃은 송진규 씨와 단둘이 있었고 그의 몸까지 뒤졌다는 사실을 인정하는군요!", { bgm: "cornered" }],
-    ["victim", "그래. 하지만 살아 있는 상태로 두고 나왔다.", { bgm: "cornered" }],
-    ["defense", "(의식불명의 피해자와 마지막까지 있었고, 몸까지 뒤진 건 인정했다. 그런데도 죽인 건 아니라 선을 긋는다.)", { bgm: "decision" }],
-    ["judge", "송진규 씨는 손진명 씨의 생존과 은신처를 알아낸 유일한 추적자였군요. …입을 막을 이유는 충분해 보입니다.", { emotion: "think", bgm: "decision" }],
-    ["victim", "동기가 있다는 것과 죽였다는 건 달라. 죽은 사람 수첩이 내가 죽였다는 증거는 아니지.", { bgm: "decision" }],
+    ["victim", "…열쇠를 구경한 게 죄인가.", { bgm: "cornered" }],
+    ["defense", "구경만 한 게 아니죠. 정식 열쇠는 손대지 않고 그대로 둔 채 — 미리 떠둔 복제 열쇠가 원본과 맞는지 대조하러 간 겁니다!", { emotion: "objection", bgm: "cornered" }],
+    ["victim", "물증도 없이 소설을 쓰는군.", { emotion: "anger", bgm: "cornered" }],
+    ["defense", "(맞아. 아직 '복제 열쇠를 가진 사람'과 '손진명'을 직접 잇는 물증은 없어. 하지만 근처에도 안 갔다던 사람이 열쇠 보관실에 간 이유는, 이제 하나뿐이야.)", { bgm: "decision" }],
+    ["judge", "현장엔 가지 않았다던 증인이, 사건 당일 아침 열쇠 보관실에 다녀왔다… 이건 그냥 넘길 수 없군요.", { emotion: "think", bgm: "decision" }],
+    ["victim", "정황이 있다는 것과 죽였다는 건 달라.", { bgm: "decision" }],
     ["defense", "맞습니다. 그래서 살인 현장의 물증들과 하나로 연결하겠습니다.", { emotion: "determined", bgm: "decision" }]
   ], "d3-order-1");
 
@@ -647,15 +601,16 @@
     ["A", "송진규는 오전 8시 12분, 제 발로 법원에 걸어 들어왔다 — 의식 또렷, 혼자"],
     ["C", "손진명이, 자신을 뒤쫓아 들어온 송진규와 복도에서 맞닥뜨렸다"],
     ["B", "송진규가 마신 물에서 계곡과 같은 4:1 약물이 나왔다 — 의식을 잃었다"],
-    ["D", "의식을 잃은 송진규의 몸을 누군가 뒤졌다"],
+    ["D", "의식을 잃은 송진규를 누군가 승강로 점검구 안으로 옮겼다"],
     ["E", "그 몸이 바깥에서만 잠기는 점검구 안에 갇힌 채 발견됐다"]
   ];
   // 오답 시 단계별 '인과' 힌트(시간이 아니라, 앞 칸이 왜 먼저여야 하는지).
+  // [화자, 대사, 감정] — 화자를 명시해 스프라이트가 대사와 일치하게 한다(이태경 오출력 버그 방지).
   const orderWrongHints = [
-    "손진명: \"…시간이 거꾸로 흐르는 세계에서 왔나, 변호사 양반?\"",
-    "이준성: \"원인과 결과가 뒤집혔는데요. 이거 그냥 소설 아닙니까?\"",
-    "판사: \"변호인. 그 순서로는 아무 일도 일어나지 않습니다.\"",
-    "손진명이 웃는다. \"조각은 많은데, 이을 줄을 모르는군.\""
+    ["victim", "…시간이 거꾸로 흐르는 세계에서 왔나, 변호사 양반?", "anger"],
+    ["prosecutorAlt", "원인과 결과가 뒤집혔는데요. 이거 그냥 소설 아닙니까?", "dismissive"],
+    ["judge", "변호인. 그 순서로는 아무 일도 일어나지 않습니다.", "think"],
+    ["victim", "조각은 많은데, 이을 줄을 모르는군. (피식.)", "normal"]
   ];
   orderItems.forEach((correct, index) => {
     const stage = index + 1;
@@ -667,26 +622,28 @@
     story.push(choice(`d3-order-${stage}`, "defense", `범행의 인과 사슬 재구성 ${stage}/5 — 바로 앞 칸이 있어야만 가능한 조각은?`, display.map((item) => ({
       label: item[1],
       nextStep: item === correct ? (stage === 5 ? "d3-order-complete-01" : `d3-order-${stage + 1}`) : `d3-order-wrong-${stage}-01`,
-      effect: item === correct ? "flash" : null
+      effect: item === correct ? "flash" : null,
+      wrong: item !== correct
     })), { bgm: "decision" }));
     if (stage < orderItems.length) {
+      const [hintSpeaker, hintText, hintEmotion] = orderWrongHints[index];
       addSequence(`d3-order-wrong-${stage}`, [
-        ["assistant", orderWrongHints[index], { emotion: "serious", bgm: "decision" }]
+        [hintSpeaker, hintText, { emotion: hintEmotion, bgm: "decision" }]
       ], `d3-order-${stage}`);
     }
   });
 
   addSequence("d3-order-complete", [
-    ["narrator", "[인과 사슬 완성]\n이 순서는 거꾸로도, 건너뛰어도 성립하지 않는다. 송진규는 의식을 잃은 뒤에야 수색·이송의 대상이 됐다 — 스스로 걸어가 뛰어내린 것이 아니다. 그리고 이 사슬을 처음부터 끝까지 이을 수 있었던 사람은 단 한 명뿐이다.", { sound: "realization", bgm: "cornered" }],
+    ["gallery", "<웅성웅성>", { bgm: "cornered" }],
     ["defense", "송진규 씨는 오전 8시 12분, 멀쩡한 정신으로 제 발로 이 법원에 들어왔습니다.", { bgm: "cornered" }],
     ["defense", "그가 뒤쫓던 상대이자, 복도에서 그와 마주친 사람은 당신뿐입니다.", { bgm: "cornered" }],
     ["defense", "그 직후 송진규 씨가 마신 물의 종이컵에서는, 계곡 물병과 동일한 4 대 1 혼합 약물이 검출됐습니다.", { bgm: "cornered" }],
     ["defense", "정호연에게 했던 것과 같은 방식으로, 송진규 씨가 마실 물에도 몰래 약물을 섞은 겁니다!", { emotion: "objection", bgm: "cornered" }],
-    ["defense", "그리고 당신은 그가 무엇을 알아내 어디까지 적어뒀는지 확인하려고, 의식 잃은 그의 몸과 수첩을 뒤졌습니다!", { bgm: "cornered" }],
+    ["defense", "그리고 당신은 의식을 잃은 그를 승강로로 옮긴 뒤, 미리 복제해 둔 열쇠로 그 점검구를 바깥에서 잠갔습니다!", { emotion: "objection", bgm: "cornered" }],
     ["victim", "여전히 열쇠가 없어.", { bgm: "cornered" }],
     ["defense", "아니요. 당신이 가지고 있습니다.", { emotion: "determined", bgm: "cornered" }],
     ["victim", "증명해 봐.", { emotion: "anger", bgm: "cornered" }],
-    ["defense", "김재연 형사님. 이 사람은 의식 잃은 피해자의 몸을 뒤졌고, 바깥에서만 잠기는 그 점검구를 잠근 자입니다. 긴급 소지품 검사를 요청합니다.", { bgm: "cornered" }],
+    ["defense", "김재연 형사님. 이 사람은 오늘 아침 열쇠 보관실에 다녀갔고, 바깥에서만 잠기는 그 점검구를 잠근 자입니다. 긴급 소지품 검사를 요청합니다.", { bgm: "cornered" }],
     ["narrator", "김재연이 손진명을 제압한다. 안주머니에서 기계실 복제 열쇠가 떨어진다.", { sound: "impact", bgm: "cornered" }],
     ["gallery", "<대소란!!!>", { bgm: "cornered" }],
     ["police", "기계실 복제 열쇠 확인했슴다!!!", { emotion: "report", bgm: "cornered" }],
@@ -708,8 +665,8 @@
 
   story.push(choice("d3-record-choice", "defense", "사망 추정 구간 안에 발생한 비정상적인 사건은?", [
     { label: "엘리베이터 호출·운행 기록", nextStep: "d3-record-correct-01", effect: "objection" },
-    { label: "기계실 열쇠 관리 대장", nextStep: "d3-record-wrong2-01" },
-    { label: "증인 출석 기록", nextStep: "d3-record-wrong3-01" }
+    { label: "기계실 열쇠 관리 대장", nextStep: "d3-record-wrong2-01", wrong: true },
+    { label: "증인 출석 기록", nextStep: "d3-record-wrong3-01", wrong: true }
   ], { bgm: "decision" }));
 
   addSequence("d3-record-wrong2", [
@@ -733,7 +690,7 @@
 
   story.push(evidencePrompt(
     "d3-record-tied-prompt", "defense",
-    "엘리베이터의 움직임이 곧 송진규 씨의 죽음이었음을 — 시신에 남은 흔적으로 증명할 증거를 제시하라.",
+    "케이지가 내려간 그 순간이 곧 살해의 순간이었다. 엘리베이터의 움직임과 송진규 씨의 죽음이 같은 사건임을, 물증으로 이어 붙여 보시죠.",
     "bodyTiedPhoto", "d3-record-tied-correct-01",
     { failText: "손진명: \"…그래서? 그 종이가 내 손이라도 잡아 끌던가?\"", bgm: "cornered" }
   ));
@@ -754,8 +711,8 @@
 
   story.push(choice("d3-knot-choice", "defense", "현장 사진의 매듭 방향이 가리키는 사실은?", [
     { label: "왼손으로 묶은 매듭이다", nextStep: "d3-knot-correct-01", effect: "objection" },
-    { label: "오른손으로 급히 묶은 매듭이다", nextStep: "d3-knot-wrong1-01" },
-    { label: "기계가 움직이며 저절로 꼬였다", nextStep: "d3-knot-wrong2-01" }
+    { label: "오른손으로 급히 묶은 매듭이다", nextStep: "d3-knot-wrong1-01", wrong: true },
+    { label: "기계가 움직이며 저절로 꼬였다", nextStep: "d3-knot-wrong2-01", wrong: true }
   ], { bgm: "decision" }));
 
   addSequence("d3-knot-wrong1", [
@@ -845,7 +802,12 @@
     ["victim", "정호연은 날 밀지 않았어. 내가 그 애의 손을 가져다 댄 뒤 스스로 뛰어내렸다.", { emotion: "fear", bgm: "trial" }],
     ["victim", "송진규는 그걸 알아냈고… 그래서 같은 방법으로 입을 막았다.", { emotion: "fear", bgm: "trial" }],
     ["defense", "이제야 사건의 순서가 전부 맞는군요.", { bgm: "trial" }],
-    ["narrator", "[사건 재구성]\n증인 출석 → 약물을 탄 물 → 의식불명 → 몸 수색 → 엘리베이터를 최상층으로 이동 → 왼손 매듭으로 점검 발판에 고정 → 알리바이 확보 → 아래층 호출 → 줄 해제 → 케이지 위 추락사", { sound: "realization", bgm: "trial" }],
+    ["narrator", "손진명의 눈이 잠시 감긴다. 그의 기억이, 그날 아침의 승강로를 다시 훑는다.", { background: "witness", sound: "realization", bgm: null }],
+    ["victim", "(약을 탄 물. 송진규는 몇 모금 만에 눈이 풀렸지.)", { background: "elevator", emotion: "anger", bgm: "trial" }],
+    ["victim", "(의식을 잃은 그를 끌어다, 엘리베이터를 최상층까지 올렸다.)", { background: "elevator", bgm: "trial" }],
+    ["victim", "(왼손으로 줄을 당겨 그를 점검 발판에 묶고, 끝줄은 케이지 위에 걸어뒀다.)", { background: "elevator", emotion: "anger", bgm: "trial" }],
+    ["victim", "(복제 열쇠로 점검구를 잠그고, 나는 알리바이를 만들러 법원을 떠났다.)", { background: "elevator", bgm: "trial" }],
+    ["victim", "(누군가 1층에서 버튼을 누르는 순간 — 줄이 풀리고, 그는 내려가는 케이지 위로 떨어졌다.)", { background: "elevator", emotion: "anger", bgm: "trial" }],
     ["victim", "…죽은 사람은 죄를 지을 수 없어.", { emotion: "anger", bgm: "trial" }],
     ["defense", "그래서 당신은 오늘 가장 큰 실수를 했습니다.", { emotion: "determined", bgm: "trial" }],
     ["victim", "뭐지?", { bgm: "trial" }],
@@ -897,21 +859,19 @@
     background: "court",
     emotion: "normal",
     bgm: "title",
+    autosave: true,
     text: "[3일차 완료 — 역전의 계곡]\n정호연 무죄. 송진규 살인사건의 진실도 밝혀졌다."
   });
 
   window.SCENARIO_EVIDENCE_MIGRATIONS = (window.SCENARIO_EVIDENCE_MIGRATIONS || []).concat([
     { evidenceId: "elevatorInspection", afterNodeId: "d3-pre-18" },
     { evidenceId: "securityWeightLog", afterNodeId: "d3-pre-19" },
-    { evidenceId: "witnessAttendance", afterNodeId: "d3-t4-03" },
-    { evidenceId: "witnessRoomVideo", afterNodeId: "d3-t4-04" },
-    { evidenceId: "emergencyAutopsy", afterNodeId: "d3-t4-05" },
-    { evidenceId: "keyLog", afterNodeId: "d3-t4-06" },
-    { evidenceId: "preInterview", afterNodeId: "d3-t5-slip-correct-05" },
+    { evidenceId: "witnessRoomVideo", afterNodeId: "d3-t4-03" },
+    { evidenceId: "emergencyAutopsy", afterNodeId: "d3-t4-04" },
+    { evidenceId: "lockStructure", afterNodeId: "d3-t4-05" },
     { evidenceId: "duplicateKey", afterNodeId: "d3-order-complete-14" },
     { evidenceId: "deathTimeReport", afterNodeId: "d3-order-complete-17" },
     { evidenceId: "elevatorOperationLog", afterNodeId: "d3-record-correct-02" },
-    { evidenceId: "lockStructure", afterNodeId: "d3-t4-08" },
     { evidenceId: "bodyTiedPhoto", afterNodeId: "d3-t2-10" },
     { evidenceId: "knotPhoto", afterNodeId: "d3-t2-11" }
   ]);

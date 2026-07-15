@@ -294,7 +294,7 @@ window.SCENARIO_STORY = [
     "character": "defense",
     "background": "lobby",
     "emotion": "normal",
-    "text": "(편지에는 사건 번호와 함께 단 한 줄만 적혀 있었다. '호연이는 일부러 그런 게 아닙니다.' 대체 누가 보낸 거지?)",
+    "text": "(편지에는 사건 번호와 함께 단 한 줄만 적혀 있었다. '반드시 정호연의 무죄를 증명해 주세요.' 대체 누가 보낸 거지?)",
     "nextStep": "19-prep-choice"
   },
   {
@@ -1480,6 +1480,7 @@ window.SCENARIO_STORY = [
     "emotion": "normal",
     "text": "[2일차 재판]\n[2026년 7월 4일 오전 10시 - 덕몽어스 제1 재판소]",
     "bgm": "courtOpen",
+    "autosave": true,
     "nextStep": "97"
   },
   {
@@ -2099,12 +2100,25 @@ window.SCENARIO_STORY = [
   {
     "id": "128",
     "bgm": "crossExam",
-    "type": "dialogue",
+    "type": "choice",
     "character": "defense",
     "background": "defense",
     "emotion": "normal",
-    "text": "후훗… 그럼 문제가 됩니다..!!",
-    "nextStep": "129"
+    "text": "(증인은 무언가 아래에 부딪히는 소리를 듣지 못했다고 했다. 추락사한 시신이 있었다면 — 이건 문제가 될까, 안 될까?)",
+    "choices": [
+      { "label": "문제가 된다", "nextStep": "129" },
+      { "label": "문제가 안 된다", "nextStep": "128-wrong", "wrong": true }
+    ]
+  },
+  {
+    "id": "128-wrong",
+    "bgm": "crossExam",
+    "type": "dialogue",
+    "character": "prosecutor",
+    "background": "prosecutor",
+    "emotion": "dismissive",
+    "text": "문제가 없다? …그럼 변호인은 스스로 변론을 접겠다는 건가?",
+    "nextStep": "128"
   },
   {
     "id": "129",
@@ -2910,7 +2924,7 @@ window.SCENARIO_STORY = [
     "character": "judge",
     "background": "judge",
     "emotion": "normal",
-    "text": "흠… 배좀 피게 5분만 휴정하죠",
+    "text": "흠… 담배좀 피게 5분만 휴정하죠",
     "nextStep": "191"
   },
   {
@@ -3473,7 +3487,7 @@ window.SCENARIO_STORY = [
 
 
     ],
-    "correctPair": ["l3a", "l3b"],
+    "correctPair": ["l3d", "l3b"],
     "successNextStep": "trial3-rebut-correct-01",
     "successEffect": "objection",
     "failText": "명츠루기: \"…그 두 개를 붙이면 뭐가 되지? 나는 아무것도 모르겠는데?\"",
@@ -3713,15 +3727,6 @@ window.SCENARIO_STORY = [
     "background": "witness",
     "emotion": "normal",
     "text": "그후에는 소리치는소리 듣고 무서워서 바로 부대복귀 했습니다.",
-    "nextStep": "196-c5"
-  },
-  {
-    "id": "196-c5",
-    "type": "dialogue",
-    "character": "witness",
-    "background": "witness",
-    "emotion": "normal",
-    "text": "그러니 손진명 씨는 그때 정호연 씨와 함께 저 다리 아래로 떨어져 죽은 게 분명합니다.",
     "nextStep": "197"
   },
   {
