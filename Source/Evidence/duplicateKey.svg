@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 604">
+<defs>
+ <linearGradient id="bgG" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#1b2740"/><stop offset="1" stop-color="#0a1020"/>
+ </linearGradient>
+ <pattern id="scan" width="6" height="6" patternUnits="userSpaceOnUse">
+  <rect width="6" height="6" fill="none"/><rect y="4" width="6" height="2" fill="#ffffff0a"/>
+ </pattern>
+</defs>
+<rect width="800" height="604" fill="url(#bgG)"/>
+
+  <rect x="170" y="60" width="460" height="490" rx="10" fill="#233043cc" stroke="#8fa5c4" stroke-width="4"/>
+  <rect x="170" y="60" width="460" height="46" rx="10" fill="#31445f"/>
+  <text x="400" y="94" font-size="26" font-weight="900" fill="#ffd873" text-anchor="middle" font-family="sans-serif" letter-spacing="6">EVIDENCE</text>
+  <line x1="200" y1="130" x2="600" y2="130" stroke="#8fa5c4" stroke-width="3" stroke-dasharray="14 8"/>
+  <text x="400" y="330" font-size="170" text-anchor="middle" font-family="sans-serif">🗝️</text>
+  <rect x="230" y="420" width="340" height="92" rx="6" fill="#e8dfc8"/>
+  <text x="400" y="460" font-size="30" font-weight="900" fill="#33290f" text-anchor="middle" font-family="sans-serif">기계실 복제 열쇠</text>
+  <text x="400" y="496" font-size="20" font-weight="700" fill="#77694d" text-anchor="middle" font-family="sans-serif">압수물 No.21</text>
+<text x="784" y="592" font-size="16" font-weight="700" fill="#5d6f8c" text-anchor="end" font-family="monospace">DUCK ATTORNEY — duplicateKey</text>
+</svg>

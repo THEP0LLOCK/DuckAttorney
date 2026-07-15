@@ -132,6 +132,7 @@
     text: "[3일차]\n[2026년 7월 6일 오전 9시 45분 - 덕몽어스 제1 재판소 대기실]",
     bgm: "intro",
     autosave: true,
+    dayBreak: true,
     nextStep: "d3-pre-01"
   });
   delete bridge.gameOver;
@@ -211,7 +212,7 @@
     background: "court",
     emotion: "normal",
     bgm: null,
-    text: "[BAD END]\n진실을 밝혀내지 못했고, 정호연은 유죄 판결을 받았다."
+    text: "[BAD END]\n변호인의 논리는 거기서 끊겼다.\n정호연에게는 유죄가 선고되었고 — 승강로의 진실을 다시 묻는 사람은, 아무도 없었다."
   });
 
   addSequence("d3-memory-correct", [
@@ -860,6 +861,7 @@
     emotion: "normal",
     bgm: "title",
     autosave: true,
+    credits: true,
     text: "[3일차 완료 — 역전의 계곡]\n정호연 무죄. 송진규 살인사건의 진실도 밝혀졌다."
   });
 

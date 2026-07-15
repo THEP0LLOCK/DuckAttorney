@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 604">
+<defs>
+ <linearGradient id="bgG" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#1b2740"/><stop offset="1" stop-color="#0a1020"/>
+ </linearGradient>
+ <pattern id="scan" width="6" height="6" patternUnits="userSpaceOnUse">
+  <rect width="6" height="6" fill="none"/><rect y="4" width="6" height="2" fill="#ffffff0a"/>
+ </pattern>
+</defs>
+<rect width="800" height="604" fill="url(#bgG)"/>
+
+  <rect x="96" y="40" width="608" height="524" rx="6" fill="#f2efe6" stroke="#cfc8b4" stroke-width="3"/>
+  <rect x="128" y="72" width="544" height="380" fill="#182233"/>
+  <rect x="128" y="72" width="544" height="380" fill="url(#scan)"/>
+  <text x="400" y="300" font-size="150" text-anchor="middle" font-family="sans-serif">🕵️</text>
+  <rect x="140" y="84" width="180" height="34" fill="#000a"/>
+  <text x="150" y="109" font-size="22" font-weight="800" fill="#7fe07f" font-family="monospace">● REC</text>
+  <text x="400" y="502" font-size="36" font-weight="900" fill="#31405c" text-anchor="middle" font-family="sans-serif">송진규 탐정 사무소</text>
+  <text x="400" y="540" font-size="24" font-weight="700" fill="#8a8467" text-anchor="middle" font-family="sans-serif">수사 자료 사진</text>
+<text x="784" y="592" font-size="16" font-weight="700" fill="#5d6f8c" text-anchor="end" font-family="monospace">DUCK ATTORNEY — detectiveOfficePhoto</text>
+</svg>

@@ -1481,6 +1481,7 @@ window.SCENARIO_STORY = [
     "text": "[2일차 재판]\n[2026년 7월 4일 오전 10시 - 덕몽어스 제1 재판소]",
     "bgm": "courtOpen",
     "autosave": true,
+    "dayBreak": true,
     "nextStep": "97"
   },
   {
