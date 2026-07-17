@@ -23,9 +23,8 @@ const ITEMS = {
   elevatorInspection: { type: "report", icon: "🛗", title: "엘리베이터 정기점검표", org: "법원 시설관리팀" },
   securityWeightLog: { type: "report", icon: "⚖️", title: "보안검색 하중 기록", org: "법원 보안과" },
   elevatorOperationLog: { type: "report", icon: "📈", title: "호출·운행 기록", org: "승강기 관제 시스템" },
-  emergencyAutopsy: { type: "report", icon: "🩺", title: "긴급 검시 보고", org: "덕몽어스 검시소" },
+  emergencyAutopsy: { type: "report", icon: "🩺", title: "긴급 검시·사망 시각 보고", org: "덕몽어스 검시소" },
   duplicateKey: { type: "object", icon: "🗝️", title: "기계실 복제 열쇠", org: "압수물 No.21" },
-  deathTimeReport: { type: "report", icon: "⏱️", title: "사망 추정 시각 보고서", org: "덕몽어스 검시소" },
   lockStructure: { type: "diagram", icon: "🔒", title: "상부 점검구 잠금 구조", org: "승강기 설계 도면" },
   bodyTiedPhoto: { type: "photo", icon: "📸", title: "시신 결속 흔적", org: "현장 감식반 촬영" },
   witnessRoomVideo: { type: "photo", icon: "📹", title: "법원 로비 CCTV", org: "08:12:04 — CAM 03" }

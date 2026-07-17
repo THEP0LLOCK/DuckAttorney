@@ -37,6 +37,6 @@
 | `witness` 이석희 | `normal`→기본, `nervous`→긴장, `report`→보고, `breakdown`→붕괴 |
 | `assistant`/`witness2` 이태경 | `normal`→기본, `playful`→장난, `serious`→진지, `shocked`→충격 |
 | `police` 김재연 | `normal`→기본, `surprised`→놀람, `report`→보고, `sweating`→진땀 |
-| `victim`/`victim1` 손진명 | `normal`→기본, `fear`→공포, `anger`→분노, `appeal`→호소 |
+| `victim`/`victim1` 손진명 | `normal`→기본, `fear`→공포, `anger`→분노, `appeal`→호소, `lighting`→담배 점화 3단계, `smoking`→담배 점화, `laugh`→최후의 웃음, `sneer`→최후의 비웃음 |
 | `victim2` 송진규 | `normal`→기본, `discovery`→발견, `point`→지적, `deduce`→추리 |
 | `defendant`/`suspect` 정호연 | `normal`→기본, `fear`→공포, `denial`→부정, `guilt`→죄책감 |

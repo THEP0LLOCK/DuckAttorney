@@ -11,33 +11,37 @@
       id: "elevatorInspection",
       name: "엘리베이터 정기점검표",
       icon: "🛗",
-      description: "법원 엘리베이터는 최근 정기점검에서 하중 센서를 포함한 전 항목이 정상 판정을 받았다."
+      description: "최근에 진행된 엘리베이터 정기점검표이다.",
+      detail:"법원 엘리베이터는 3일전에, 정기점검에서 하중 센서를 포함한 전 항목이 정상 판정을 받았다."
     },
     securityWeightLog: {
       id: "securityWeightLog",
       name: "보안검색 하중 기록",
       icon: "⚖️",
-      description: "2일차 탑승자와 소지품의 총중량은 엘리베이터 제한 중량보다 충분히 낮았다."
+      description: "법원의 엘리베이터의 작동 기록이다.",
+      detail:"(생략)\n1일차 : 이명호와 한승원 / 1층->3층, 이명호와 한승원 / 3층->1층\n2일차 오전 : 김동우, 정호연, 이명호, 한승원 / 1층->3층, 김동우, 정호연, 이명호, 한승원 / 3층->1층, \n2일차 오후 : 김동우, 정호연, 이명호, 한승원 / 1층->3층<엘리베이터 고장발생>"
     },
     elevatorOperationLog: {
       id: "elevatorOperationLog",
       name: "엘리베이터 호출·운행 기록",
       icon: "📈",
-      description: "오전 9시 7분 1층 호출 직후, 최상층에서 하강하던 케이지에 비정상 충격이 기록되었다."
+      description: "엘리베이터의 호출 로그이다.",
+      detail:"(생략)\n정상작동, 정상작동, 정상작동, 비정상 :: 오전 9:7분/1층/비정상적인 충격 감지..."
     },
     emergencyAutopsy: {
       id: "emergencyAutopsy",
       name: "송진규 긴급 검시 보고",
       icon: "🩺",
-      description: "송진규는 사망 전 약물로 의식을 잃었고, 몸에는 줄 압박 흔적과 케이지 기름 자국이 남아 있다."
+      description: "",
+      detail:"송진규 사망 추정 시각 : 오전 8시 55분부터 9시 15분 사이.\n사망 전 약물로 의식을 잃었던 것으로 추정,\n몸에는 줄 압박 흔적과 원인을 모르는 케이지 기름 자국이 남아 있다."
     },
     knotPhoto: {
       id: "knotPhoto",
       name: "현장 매듭 사진",
       icon: "🪢",
       img: "Source/Evidence/knotPhoto.png",
-      description: "최상층 점검용 발판에서 촬영된 결속 매듭. 작업 끝과 교차 방향이 일반적인 오른손 매듭의 반대이다.",
-      detail: "현장 감식 결과, 작업 끝이 왼쪽으로 빠지고 감김이 역방향으로 교차한다. 왼손으로 장력을 유지하며 묶을 때 자연스럽게 생기는 형태다."
+      description: "최상층 점검용 발판에서 촬영된 매듭.",
+      detail: "현장 감식 결과, 작업 끝이 왼쪽으로 빠지고 감김이 역방향으로 교차한다. 왼손으로 장력을 유지하며 묶었을 것으로 추정된다."
     },
     witnessRoomVideo: {
       id: "witnessRoomVideo",
@@ -52,25 +56,19 @@
       icon: "🗝️",
       description: "손진명의 안주머니에서 발견된 법원 기계실 복제 열쇠."
     },
-    deathTimeReport: {
-      id: "deathTimeReport",
-      name: "사망 추정 시각 보고서",
-      icon: "⏱️",
-      description: "송진규의 사망 추정 시각은 오전 8시 55분부터 9시 15분 사이이다."
-    },
     lockStructure: {
       id: "lockStructure",
       name: "상부 점검구 잠금 구조 도면",
       icon: "🔒",
-      description: "기계실 상부 점검구는 걸쇠가 바깥쪽에만 달려 있다. 안으로 들어간 사람은 스스로 문을 잠글 수 없는 구조다.",
-      detail: "점검구 문은 정비 안전 규정상 바깥에서만 잠기도록 설계된다. 발견 당시 이 문은 바깥에서 잠겨 있었다."
+      description: "상부 점검구 잠금 도면이다.",
+      detail: "기계실 상부 점검구는 걸쇠가 바깥쪽에만 달려 있다. 안으로 들어간 사람은 스스로 문을 잠글 수 없는 구조다.\n점검구 문은 정비 안전 규정상 바깥에서만 잠기도록 설계된다. 발견 당시 이 문은 바깥에서 잠겨 있었다."
     },
     bodyTiedPhoto: {
       id: "bodyTiedPhoto",
       name: "시신 결속 흔적 현장감식 사진",
       icon: "📸",
-      description: "송진규의 시신 몸통과 팔다리에 줄로 단단히 묶여 있던 압박·마찰 자국이 선명하게 남아 있다.",
-      detail: "결박 자국의 방향과 폭은 승강로에서 회수된 줄과 일치한다. 죽기 전, 어딘가에 줄로 고정돼 있었다는 뜻이다."
+      description: "송진규의 시신이다.",
+      detail: "송진규의 시신 몸통과 팔다리에 줄로 단단히 묶여 있던 압박·마찰 자국이 선명하게 남아 있다.\n결박 자국의 방향과 폭은 승강로에서 회수된 줄과 일치한다. 죽기 전, 어딘가에 줄로 고정돼 있었다는 뜻이다."
     }
   });
 
@@ -393,14 +391,14 @@
     ["gallery", "<대소란!!!!!>", { sound: "shock", bgm: "trial" }],
     ["judge", "소, 손진명 씨?!", { emotion: "surprised", bgm: "trial" }],
     ["police", "유령이다아아악!!!", { emotion: "surprised", bgm: "trial" }],
-    ["victim", "살아 있는 사람한테 실례군, 형사님.", { bgm: "trial" }],
+    ["victim", "살아 있는 사람한테 실례군, 형사님.", { emotion: "lighting", bgm: "trial" }],
     ["narrator", "손진명은 방청석이 아니라 증인석으로 곧장 걸어간다.", { background: "witness", bgm: "trial" }],
     ["defense", "(숨길 생각이 없어. 스스로 이 법정에 모습을 드러냈다.)", { bgm: "trial" }],
-    ["victim", "내 죽음을 둘러싼 재판이라면서? 당사자 진술은 들어야 공평하지 않겠어?", { bgm: "trial" }],
+    ["victim", "내 죽음을 둘러싼 재판이라면서? 당사자 진술은 들어야 공평하지 않겠어?", { emotion: "smoking", bgm: "trial" }],
     ["judge", "우선 신원부터—", { bgm: "trial" }],
     ["police", "지문 조회하겠슴다. 오른손 검지 대주십쇼… 어? 인식이 안 됨다?", { emotion: "report", bgm: "trial" }],
     ["police", "등록된 지문이랑 안 맞슴다. 이 사람… 진짜 손진명 맞슴까?", { emotion: "sweating", bgm: "trial" }],
-    ["victim", "왼손이다. 난 왼손잡이라, 지문도 왼손으로 등록했지.", { bgm: "trial" }],
+    ["victim", "왼손이다. 난 왼손잡이라, 지문도 왼손으로 등록했지.", { emotion: "smoking", bgm: "trial" }],
     ["police", "아… 왼손 검지, 확인됐슴다! 진짜 손진명 맞슴다!", { emotion: "report", bgm: "trial" }],
     ["judge", "살아 계셨다면 왜 지금까지 나타나지 않은 겁니까?!", { emotion: "surprised", bgm: "trial" }],
     ["victim", "송진규가 날 죽이려 했으니까.", { emotion: "anger", bgm: "trial" }],
@@ -651,7 +649,7 @@
     ["narrator", "[증거 획득 — 기계실 복제 열쇠]", { sound: "evidenceGained", evidenceGain: "duplicateKey", bgm: "cornered" }],
     ["defense", "이제 당신이 송진규 씨를 승강로 안으로 옮길 수 있었다는 사실도 증명됐습니다!", { bgm: "cornered" }],
     ["victim", "옮길 수 있었다는 것과 죽였다는 건 다르지. 무엇보다 나는 송진규가 죽은 시각에 이 법원에 없었어.", { bgm: "cornered" }],
-    ["narrator", "[증거 획득 — 사망 추정 시각 보고서]", { sound: "evidenceGained", evidenceGain: "deathTimeReport", bgm: "decision" }],
+    ["narrator", "[긴급 검시 보고 — 사망 추정 시각 확인]", { sound: "evidenceGained", bgm: "decision" }],
     ["police", "체온과 시반, 위 내용물 상태를 종합한 사망 추정 시각은 오전 8시 55분에서 9시 15분 사이임다!", { emotion: "report", bgm: "decision" }],
     ["victim", "오전 8시 50분부터 9시 20분까지 나는 법원에서 차로 20분 떨어진 셀프 세차장에 있었다.", { bgm: "decision" }],
     ["narrator", "법정 스크린에 손진명이 계속 찍힌 세차장 CCTV와 전광 시계가 함께 나타난다.", { bgm: "decision" }],
@@ -798,7 +796,7 @@
     ["defense", "당신은 정호연의 기억을 흐린 뒤 손을 자기 몸에 닿게 만들고 스스로 추락해 죽음을 위장했습니다!", { bgm: "cornered" }],
     ["victim", "…….", { emotion: "fear", bgm: null }],
     ["defense", "그리고 그 사실을 증언하려던 송진규 씨에게 똑같은 약물을 먹여 살해했습니다!", { emotion: "determined", bgm: "cornered" }],
-    ["narrator", "손진명이 웃음을 터뜨리다가 점점 표정이 무너진다.", { background: "witness", bgm: null, sound: "shock" }],
+    ["victim", "하… 하하하하!", { emotion: "laugh", bgm: null, sound: "shock" }],
     ["victim", "그래. 내가 둘 다 섞었다.", { emotion: "fear", bgm: "trial" }],
     ["victim", "정호연은 날 밀지 않았어. 내가 그 애의 손을 가져다 댄 뒤 스스로 뛰어내렸다.", { emotion: "fear", bgm: "trial" }],
     ["victim", "송진규는 그걸 알아냈고… 그래서 같은 방법으로 입을 막았다.", { emotion: "fear", bgm: "trial" }],
@@ -830,7 +828,7 @@
     ["narrator", "땅! 땅! 땅!", { sound: "impact", bgm: "cornered" }],
     ["judge", "송진규 씨 사망 사건은 별도의 살인사건으로 전환하고 손진명을 긴급 체포하도록 명합니다.", { bgm: "cornered" }],
     ["narrator", "손진명이 연행되며 동우를 돌아본다.", { bgm: "trial" }],
-    ["victim", "내가 모습을 드러내지 않았다면 넌 아무것도 증명하지 못했어.", { emotion: "anger", bgm: "trial" }],
+    ["victim", "내가 모습을 드러내지 않았다면 넌 아무것도 증명하지 못했어.", { emotion: "sneer", bgm: "trial" }],
     ["defense", "맞습니다.", { bgm: "trial" }],
     ["victim", "…인정하는 건가?", { emotion: "surprised", bgm: "trial" }],
     ["narrator", "그때 이명호가 문을 열며 다시 등장한다.", { sound: "doorOpen", bgm: "trial" }],
@@ -872,7 +870,6 @@
     { evidenceId: "emergencyAutopsy", afterNodeId: "d3-t4-04" },
     { evidenceId: "lockStructure", afterNodeId: "d3-t4-05" },
     { evidenceId: "duplicateKey", afterNodeId: "d3-order-complete-14" },
-    { evidenceId: "deathTimeReport", afterNodeId: "d3-order-complete-17" },
     { evidenceId: "elevatorOperationLog", afterNodeId: "d3-record-correct-02" },
     { evidenceId: "bodyTiedPhoto", afterNodeId: "d3-t2-10" },
     { evidenceId: "knotPhoto", afterNodeId: "d3-t2-11" }

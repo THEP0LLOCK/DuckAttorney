@@ -18,7 +18,9 @@ window.SCENARIO_BGM_TRACKS = {
   decision: { src: "Source/Sound/Bgm/선택의순간.mp3", volume: 0.44, fadeIn: 420, fadeOut: 240 },
   objection: { src: "Source/Sound/Bgm/이의있소.mp3", volume: 0.46, fadeIn: 170, fadeOut: 180 },
   cornered: { src: "Source/Sound/Bgm/궁지에몰았다.mp3", volume: 0.47, fadeIn: 260, fadeOut: 220 },
-  truth: { src: "Source/Sound/Bgm/사실은이랬던거지.mp3", volume: 0.41, fadeIn: 520, fadeOut: 320 }
+  truth: { src: "Source/Sound/Bgm/사실은이랬던거지.mp3", volume: 0.41, fadeIn: 520, fadeOut: 320 },
+  /* 엔딩 에필로그: 이태경 진실 테마 (loop 미지정 = 무한반복) */
+  taegyeongTruth: { src: "Source/Sound/Bgm/이태경진실.mp3", volume: 0.5, fadeIn: 700, fadeOut: 500 }
 };
 /* 배경은 재판 중 매 줄 바뀌므로 법정 계열은 '개정', 대기실은 '시작의 서곡'을 기본값으로 둔다.
    증인심문/추리/이의 제기/궁지/진상 공개는 story의 해당 노드에서 직접 전환한다. */
@@ -37,15 +39,15 @@ window.SCENARIO_BACKGROUND_BGM = {
 /* ---- 추가 증거 정의 (기본 엔진의 EVIDENCE_DB에 병합됩니다) ---- */
 window.SCENARIO_EVIDENCE = {
   forensicReport: { id: "forensicReport", name: "혈흔 감식 결과서", icon: "📋", description: "계곡 바위에 묻은 혈흔의 감식 결과. 손진명의 혈액형과 일치한다." },
-  confession: { id: "confession", name: "정호연의 자백 내역서", icon: "✍️", description: "정호연이 진술한 자백 기록. \"비틀비틀 거렸다\"는 표현이 남아 있다." },
-  songJingyuBag: { id: "songJingyuBag", name: "송진규의 가방", icon: "🎒", description: "사건 현장에서 회수된 송진규 명의의 가방. 안쪽에서 마개가 열린 물병이 발견되었다." },
-  bottleAnalysis: { id: "bottleAnalysis", name: "물병 성분 감식 결과", icon: "🧪", description: "송진규의 가방 속 물병 잔류액에서 진정·수면 계열 약물 성분이 검출되었다." },
-  rockAnalysis: { id: "rockAnalysis", name: "현장 바위 재질 감식 결과", icon: "🪨", description: "피해자가 추락했다고 추정된 바위는 실제 암석이 아니라, 겉만 바위로 위장한 인공 구조물이었다. 재질이 무르고 충격을 강하게 흡수한다." },
-  medicalOpinion: { id: "medicalOpinion", name: "혈흔량 소견서", icon: "🩺", description: "현장 혈흔의 양만 보면 즉사 가능성이 높다는 검찰 측 소견서. 시신의 검안 결과는 아니다." },
+  confession: { id: "confession", name: "정호연의 자백 내역서", icon: "✍️", description: "정호연이 진술한 자백 기록. \"비틀비틀 거렸다\"는 표현이 남아 있다.", detail:"절대 진명이를 죽이려거나.. 혹은 해를 끼칠려는 생각은 없었어요...\n목이 조금 말라서 물을 조금 마시고, 조금 지나서 였나?\n그 이후에 갑자기 심하게 어지러워 지기 시작했어요....\n그저 너무 어지러워서,, 기댔을 뿐인데...."},
+  songJingyuBag: { id: "songJingyuBag", name: "송진규의 가방", icon: "🎒", description: "사건 현장에서 회수된 송진규 명의의 가방. 안쪽에서 마개가 열린 물병이 발견되었다.", detail:"안쪽에는 별 물건은 없고, 탐정이라면 들고다닐 용품과 아메 굿즈 그리고 수상한 물병하나가 발견되었다." },
+  bottleAnalysis: { id: "bottleAnalysis", name: "물병 성분 감식 결과", icon: "🧪", description: "송진규의 가방 속 물병 잔류액에서 진정·수면 계열 약물 성분이 검출되었다.", detail:"정확히 어떤 물질이고, 어떤 비율이며, 누가 탔는지는 정밀 감식이 필요해 보인다."},
+  rockAnalysis: { id: "rockAnalysis", name: "현장 바위 재질 감식 결과", icon: "🪨", description: "피해자가 추락했다고 추정된 바위는 실제 암석이 아니라, 겉만 바위로 위장한 인공 구조물이었다. 재질이 무르고 충격을 강하게 흡수한다.", detail:"왜 이런 물건이 있는지는 모르겠다. 주로 영화세트장 같은 곳에서 사용할만한 물건이다.\n어째서 여기에 왔는지는 모르겠다.\n30m정도의 충격은 흠수할 수 있을거 같다."},
+  medicalOpinion: { id: "medicalOpinion", name: "혈흔량 소견서", icon: "🩺", description: "현장 혈흔의 양만 보면 즉사 가능성이 높다는 검찰 측 소견서. 시신의 검안 결과는 아니다.",detail:"다만, 어디까지나 혈흔량에 관한 소견서이다." },
   detectiveOfficePhoto: { id: "detectiveOfficePhoto", name: "송진규 탐정 사무소 사진", icon: "🏚️", description: "압수수색 당시 촬영된 탐정 사무소 내부 사진." },
-  investigationNote: { id: "investigationNote", name: "송진규의 조사 노트", icon: "📓", description: "\"익명의 제보 – 송파구에 성매매 조직 유입. 조사 개시.\"라고 적혀 있다." },
-  mysteryNote: { id: "mysteryNote", name: "수상한 인물의 노트", icon: "📒", description: "탐정 사무소에서 함께 발견된, 필적을 알 수 없는 노트." },
-  sitephoto: { id: "sitephoto", name: "현장 사진 (계곡 바위)", icon: "📷", description: "사건 현장의 바위를 촬영한 사진. 핏자국은 있지만 바위 표면은 이상할 정도로 깨끗하다." }
+  investigationNote: { id: "investigationNote", name: "송진규의 조사 노트", icon: "📓", description: "\"사설탐정 송진규의 노트이다.",detail:"익명의 제보 – 송파구에 성매매 조직 유입. 조사 개시.\"라고 적혀 있다." },
+  mysteryNote: { id: "mysteryNote", name: "수상한 인물의 노트", icon: "📒", description: "탐정 사무소에서 함께 발견된, 필적을 알 수 없는 노트.", detail:"정황상 익명의 누군가가 남기고 간 모양이다."},
+  sitephoto: { id: "sitephoto", name: "현장 사진 (계곡 바위)", icon: "📷", description: "사건 현장의 바위를 촬영한 사진.",detail:"무언가 인위적이다. 엄청난 양의 피가 묻어 있지만 바위 표면은 이상할 정도로 말끔하다.\n마치 어떠한 충격도 받지 않은것 같다." }
 };
 
 /* 구버전 저장 파일에서 새 공통 증거가 빠진 경우, 해당 지급 장면 이후의 진행도에만 복구합니다. */
@@ -668,7 +670,7 @@ window.SCENARIO_STORY = [
     "character": "police",
     "background": "witness",
     "emotion": "sweating",
-    "text": "아 이걸 깜빡하고 안드렸군요! 이후 자백한 내역을 드리겠습니다.!",
+    "text": "이걸 깜빡하고 안드렸군요! 자백한 내역을 드리겠습니다.!",
     "evidenceGain": "confession",
     "nextStep": "45"
   },
@@ -749,7 +751,7 @@ window.SCENARIO_STORY = [
     "character": "police",
     "background": "witness",
     "emotion": "sweating",
-    "text": "옙! 앞서 제출한 송진규의 가방을 포함해서 압수품 목록을 다시 확인하겠슴다.",
+    "text": "모두 제출하였습니다 ㅠㅠ 죄송합니다 ㅠㅠ",
     "nextStep": "50-record-guide"
   },
   {
@@ -759,7 +761,7 @@ window.SCENARIO_STORY = [
     "character": "assistant",
     "background": "assistant",
     "emotion": "serious",
-    "text": "저기, 일단 우리 증거부터 읽어볼까?",
+    "text": "흠... 뭔가 이상해... 얻은 증거를 잘 확인해 봐...",
     "nextStep": "50-record-note"
   },
   {
@@ -834,7 +836,7 @@ window.SCENARIO_STORY = [
     "character": "defense",
     "background": "defense",
     "emotion": "normal",
-    "text": "…증거. 증거를 대라고 한다. 이 증거중 어딘가에, 그 주장을 떠받칠 물건이 있을 텐데.",
+    "text": "정호연이 밀친건 사실이다. 그럼 어째서 비틀 거렸지? 무엇이 정호연을 그렇게 만들었지?",
     "promptLabel": "법정 기록에서 증거 제시",
     "correctEvidenceId": "songJingyuBag",
     "successNextStep": "57",
