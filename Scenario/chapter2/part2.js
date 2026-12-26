@@ -49,7 +49,7 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
     ["hero", "normal", "(8시 14분. 벽시계도 8시 14분. …신고. 신고부터 하자.)"],
     ["soldier2", "nervous", "어? 제 손목시계, 저절로 고쳐졌슴다. 어제는 영 이상했는데 말임다."],
     ["hero", "normal", "시계가 추위 먹은 거겠지. 미안, 지금은 전화가 먼저야."],
-    ["phone", "normal", "여보세요~ 본관 지금 팽이 밥 주는 중임다. MT는 재밌슴까?"],
+    ["phone", "normal", "여보세요~ 본관 당직 끝나고 팽이 밥 주는 중임다. MT는 재밌슴까?"],
     ["hero", "determined", "{phone!}. 사람이 죽었어."],
     ["phone", "report", "…지금부턴 경찰로서 듣겠슴다. 길이 막혀 못 올라가니 영상통화로 돕겠슴다."],
     ["phone", "report", "이장님도 정오는 돼야 연락이 됨다. 통화 기록이랑 날씨는 그 뒤에 알 수 있슴다."],
@@ -103,7 +103,7 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
   ]);
   scene("c2-p2-boiler-log", "annex", "c2-p2-hub", [
     ["hero", "normal", "마지막으로 바뀐 게 23시 7분. 18도에서 35도로."],
-    ["hero", "normal", "근데 옆에 쪽지가 있어. '18도 고정. 손대면 벌금.'"],
+    ["hero", "normal", "옆엔 어제 본 쪽지가 그대로야. '18도 고정. 손대면 벌금.'"],
     ["soldier2", "nervous", "사장님이 직접… 벌금까지 걸어 두신 분이 말임까?"],
     ["phone", "report", "벽의 단추를 손으로 직접 눌러야 바뀌는 검다. 시각도 본관 것과 오차 없슴다.", { evidenceGain: "c2BoilerLog" }]
   ]);
@@ -236,7 +236,7 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
   scene("c2-p2-cam-press", "livingMorning", "c2-p2-pl", [
     [N, "normal", "말없이 귤을 까서 내민다. {camera~}가 한참 보다가 반으로 가른다."],
     ["camera", "guilt", "…반쪽은 너 먹어. ……사실은, 말 안 한 게 있어."],
-    ["camera", "guilt", "근데 내가 말하면 누가 억울하게 찍힐지도 몰라. 한 장만 보고 다 아는 것처럼."],
+    ["camera", "guilt", "근데 내가 말하면 누가 억울하게 찍힐지도 몰라. 하나만 보고 다 아는 것처럼."],
     ["camera", "denial", "거짓말은 안 했어. 걔가 직접 말할 때까지만, 기다려 주면 안 돼…?"],
     ["hero", "normal", "알았어. 기다릴게. (걔라…. 방문 너머의 두 군인 중 하나겠지.)"]
   ]);
@@ -301,7 +301,7 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
   ]);
   scene("c2-p2-s1-end", "livingMorning", "c2-p2-meet", [
     ["soldier1", "dismissive", "지금부터 묵비권을 행사하겠다."],
-    ["hero", "normal", "{soldier1!}. 아까 주인 손은 왜 그렇게 쳐다봤어?"],
+    ["hero", "normal", "{soldier1!}. 아까 주인 손 흉터, 보지도 않고 어떻게 알았어?"],
     [N, "normal", "{soldier1~}의 손이 옆구리로 간다. 법정에서 칼에 찔렸던 자리다."],
     ["hero", "normal", "(대답은 안 하네. …안 되겠다. 다 같이 모여서 맞춰 보자.)"]
   ]);
@@ -333,7 +333,7 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
     ["hero", "objection", "초저녁일 리가 없어! 장부에 적힌 순서를 봐!", { bgm: "objection" }],
     ["hero", "determined", "이불 대여는 22시 30분 점검 줄 '아래'에 있어. 점검 때는 이불 6, 이상 무."],
     ["hero", "determined", "초저녁에 빌려 갔으면 점검 때 여섯 채가 다 있을 수가 없지."],
-    ["soldier2", "breakdown", "으아아… 죄송함다! 나갔슴다! 열 시에 딱 10분 나갔다 왔슴다!"],
+    ["soldier2", "breakdown", "으아아… 죄송함다! {soldier1~}, 열 시에 딱 10분 나갔다 왔슴다!"],
     ["soldier1", "surprised", "그만하십시오! …제가 말하겠습니다."],
     ["camera", "guilt", "나도 봤어. 아까 등 뒤에 숨긴 거, 그 이불이야. 미안해, {hero!}."],
     ["soldier1", "normal", "뻐꾸기가 열 번 울 때 방을 나왔다. 이불을 빌리러 관리동에 갔지.", { bgm: "truth" }],

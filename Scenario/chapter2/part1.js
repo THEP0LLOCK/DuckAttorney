@@ -124,7 +124,7 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
 
   /* ── 고기와 삼겹살 재판 ───────────────────────────── */
   seq("bbq", "yardNight", [
-    ["planner", "playful", "휴전! 고기 먹자! 집게는 {hero}, 넌 오늘 끝까지 불판 담당 ㅇㅅㅇ"],
+    ["planner", "playful", "휴전! 고기 먹자! {hero!}, 넌 오늘 끝까지 불판 담당 ㅇㅅㅇ"],
     ["hero", "determined", "(변호사 시험보다 어렵다. 3초만 한눈팔아도 고기가 유죄가 된다.)"],
     ["planner", "normal", "어, 김치가 없네. 내가 갔다 올게. 이병은 앉아 있어, 휴가잖아 ㅇㅅㅇ"],
     [N, "normal", "{planner~}가 집으로 들어간 사이, 마당에서 사건이 터졌다."],
