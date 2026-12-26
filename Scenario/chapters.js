@@ -22,15 +22,19 @@ window.GAME_CHAPTERS = {
     ]
   },
   2: {
-    title: "챕터 2 (제목 미정)",
-    poster: null,
+    title: "역전의 설야",
+    poster: "Source/Img/Poster/chapter2-poster.jpg",
     saveKey: "duckAttorney_ch2_save_v1",
     published: false,
     scripts: [
+      "Scenario/chapter2/cast.js",
       "Scenario/chapter2/config.js",
       "Scenario/chapter2/diagrams.js",
       "Scenario/chapter2/evidence.js",
-      "Scenario/chapter2/day1.js"
+      "Scenario/chapter2/part1.js",
+      "Scenario/chapter2/part2.js",
+      "Scenario/chapter2/part3.js",
+      "Scenario/chapter2/finish.js"
     ]
   }
 };
