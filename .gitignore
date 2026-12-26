@@ -1,0 +1,10 @@
+# 배포용으로 조립되는 폴더
+_site/
+node_modules/
+
+# 운영체제와 편집기가 만드는 파일
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
