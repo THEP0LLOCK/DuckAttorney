@@ -96,6 +96,12 @@ story.forEach((n) => {
     if (!regionIds.includes(String(n.correctRegionId))) problems.push(`노드 "${id}": correctRegionId "${n.correctRegionId}" 가 regions 에 없음`);
     if (!n.successNextStep) problems.push(`노드 "${id}": pinpoint 인데 successNextStep 없음`);
   }
+  if (n.type === "debate") {
+    const lines = n.statements || [];
+    if (new Set(lines.map((s) => s.character)).size < 2) problems.push(`노드 "${id}": debate 인데 말하는 사람이 2명 미만`);
+    if (!lines.some((s) => s.contradictEvidenceId && s.contradictSuccessNextStep)) problems.push(`노드 "${id}": debate 인데 증거로 반박할 수 있는 발언이 없음`);
+    lines.forEach((s) => { if (!s.weakPoint || !String(s.text).includes(s.weakPoint)) problems.push(`노드 "${id}": 발언 "${s.text}" 의 weakPoint 가 비었거나 문장 안에 없음`); });
+  }
   (n.statements || []).forEach((s) => {
     if (s.contradictEvidenceId && !evidence[s.contradictEvidenceId]) {
       problems.push(`노드 "${id}" 진술 "${s.id}": contradictEvidenceId "${s.contradictEvidenceId}" 가 증거 DB에 없음`);
