@@ -21,24 +21,24 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
 
   /* ── 제목 ─────────────────────────────────────────── */
   story.push({
-    id: id("001"), type: "dialogue", character: N, background: "yardNight", emotion: "normal",
+    id: id("001"), type: "dialogue", character: N, background: "exteriorDusk", emotion: "normal",
     text: "제1부\n설야", dayBreak: true, autosave: true, bgm: "prelude", nextStep: id("arrive-01")
   });
 
   /* ── 도착 ─────────────────────────────────────────── */
-  seq("arrive", "yardNight", [
-    [N, "normal", "1월의 어느 겨울밤. 눈이 펑펑 쏟아지는 산골, '설야 펜션'.", { bgm: "prelude" }],
+  seq("arrive", "exteriorDusk", [
+    [N, "normal", "1월의 어느 저녁. 눈이 펑펑 쏟아지는 산골, '설야 펜션'.", { bgm: "prelude" }],
     ["planner", "playful", "도착!! 재판 끝나고 처음으로 다 같이 노는 날이다 ㅇㅅㅇ"],
     ["camera", "normal", "산에 다시 올 수 있을 줄 몰랐어…. 근데 여기, 엘리베이터는… 없지?"],
     ["hero", "normal", "없어. 계단뿐이야. 계곡도 없는 산으로 골랐대. 안심해."],
     [N, "normal", "그때 눈보라를 뚫고 군인 둘이 걸어온다. 정확히는 군인 하나와, 검사 하나."],
     ["soldier2", "report", "충성! {soldier2.full} 외 1명, 휴가 나왔슴다!"],
-    ["hero", "surprised", "'외 1명' 너 {soldier1~} 아니야?! 군인이 왜 검사복을 입고 있어?!"],
+    ["hero", "surprised", "잠깐, '외 1명'이 {soldier1~}야?! 군인이 왜 검사복을 입고 있어?!"],
     ["soldier1", "dismissive", "입대하던 날 입은 옷이다. 사복은 이것뿐이지. 구두로 눈길을 걷는 건 실수였다."]
   ], id("greet"));
 
   story.push({
-    id: id("greet"), type: "choice", character: "hero", background: "yardNight", emotion: "normal",
+    id: id("greet"), type: "choice", character: "hero", background: "exteriorDusk", emotion: "normal",
     text: "(법정에서 칼에 찔렸던 녀석이 멀쩡히 서 있다. 무슨 말부터 할까?)",
     choices: [
       { label: "옆구리는 이제 괜찮아?", nextStep: id("greet-side") },
@@ -47,55 +47,51 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
     ]
   });
   [
-    ["side", "normal", "멀쩡하다. 눈 오는 날에만 쑤시지. …그러니까 지금 몹시 쑤신다."],
+    ["side", "normal", "멀쩡하다! 흉터는 검사의 훈장이지. …재채기할 때만 조금 운다."],
     ["army", "dismissive", "법정에선 내가 제일 높았는데, 여기선 취사장 고양이도 내 선임이더군."],
     ["fat", "surprised", "근육이다! …절반은 건빵이지만, 법적으로는 근육이다."]
   ].forEach(([key, emotion, text]) => story.push({
-    id: id(`greet-${key}`), type: "dialogue", character: "soldier1", background: "yardNight", emotion, text, nextStep: id("arrive2-01")
+    id: id(`greet-${key}`), type: "dialogue", character: "soldier1", background: "exteriorDusk", emotion, text, nextStep: id("arrive2-01")
   }));
 
-  seq("arrive2", "yardNight", [
+  seq("arrive2", "exteriorDusk", [
     ["soldier2", "normal", "{soldier1.full} 이병."],
     ["soldier1", "surprised", "이병! {soldier1.full}!!", { effect: "shake" }],
     ["hero", "normal", "(책상을 내리치던 그 검사가… 차렷 자세로 눈을 맞고 있다.)"],
-    ["hero", "normal", "나한테 후임으로 오라더니, 진짜 후임이 생겼네."],
+    ["hero", "normal", "{soldier2} 너, 나한테 후임으로 오라더니 진짜 후임이 생겼네."],
     ["soldier2", "report", "{hero~} 자리도 비워 뒀슴다."],
-    ["planner", "playful", "둘 휴가 맞추느라 힘들었다. {soldier1!}, 넌 꼭 와야 됐거든 ㅇㅅㅇ"],
+    ["planner", "playful", "둘 휴가 맞추느라 힘들었다. {soldier1!}, 넌 꼭 와야 됐거든."],
     ["hero", "normal", "({phone~}는 당직이라 못 왔다. 대신 고양이 팽이 사진을 열일곱 장 보냈다.)"],
     ["camera", "normal", "{hero!}, 이거…. 무죄 답례로 수첩 샀어. 표지에 '사건 수첩'이라고 썼어…."],
     ["hero", "normal", "(오른쪽 위 '사건 수첩'을 누르면 펼쳐진다. 아직 텅 비었다. MT에서 쓸 일은 없겠지.)"]
   ], id("annex-01"));
 
   /* ── 관리동 문간 ──────────────────────────────────── */
-  seq("annex", "yardNight", [
-    [N, "normal", "마당 건너 작은 관리동. 문을 두드리자 안에서 쇳소리가 나더니 문이 열린다.", { sound: "doorOpen" }],
-    ["owner", "normal", "숙박비부터."],
-    ["hero", "normal", "(모자에 마스크, 눈만 빼꼼. 주인 마두팔 씨는 인사보다 계산이 빨랐다.)"],
-    ["soldier2", "nervous", "잠금장치가 이 쇠막대 하나임까? 세우면 열리고, 놓으면 뚝 떨어져 잠기고?"],
+  seq("annex", "exteriorDusk", [
+    [N, "normal", "마당 건너 작은 관리동. 쇳소리가 나더니, 모자와 마스크로 얼굴을 가린 주인이 나온다.", { sound: "doorOpen" }],
+    ["owner", "normal", "마두팔이야. 인사는 공짜니까 짧게 해. 숙박비부터."],
+    ["soldier2", "nervous", "잠금장치가 이 쇠막대 하나임까? 똑바로 세우면 열리고, 기울면 뚝 떨어져 잠기고?"],
     ["owner", "normal", "도어록은 건전지를 먹잖아. 막대기는 밥 달란 소리 안 해."],
     ["camera", "fear", "벽에… '18도 고정, 손대면 벌금'…? 입김이 나는데 난로는요…?"],
-    ["owner", "normal", "보기만 해. 눈으로 쬐면 공짜야. 땔감이 얼마나 비싼데 불을 붙여?"],
-    ["owner", "normal", "이불이든 보드게임이든 빌리면 장부에 적어. 매일 밤 조각 하나까지 세니까."],
-    ["planner", "playful", "오, 사장님 스마트워치 찼네. 이거 심박도 재네요? ㅇㅅㅇ"],
-    ["owner", "normal", "경품이야. 심장은 전기세 안 내고 뛰니까 실컷 재라지."],
-    ["owner", "normal", "네가 총무지? 돈 얘기는 이따 따로 하자고."],
-    ["soldier1", "normal", "…저 주인, 왠지 기분이 나쁘군. 옆구리가 더 쑤신다."],
-    ["hero", "normal", "숙박비 들으면 누구나 옆구리가 쑤셔."]
+    ["owner", "normal", "땔감 아까워서 안 켜. 이불이든 보드게임이든 빌리면 장부 적고. 매일 밤 조각까지 세."],
+    ["planner", "playful", "오, 사장님 스마트워치 찼네. 이거 심박도 재네요?"],
+    ["owner", "normal", "공짜로 받은 거야. …네가 총무지? 돈 얘기는 이따 따로 하자고."],
+    ["soldier1", "normal", "…저 주인, 왠지 기분 나쁘군. 찔렸던 옆구리가 갑자기 쑤신다."]
   ], id("living-01"));
 
   /* ── 거실, 휴대폰 걷기 ────────────────────────────── */
   seq("living", "livingDay", [
-    [N, "normal", "본채 거실. 벽시계에서 파란 새가 튀어나온다. 뻐꾹, 뻐꾹…. 여섯 번."],
-    ["owner", "normal", "뻐꾸기야. 정각엔 시각만큼, 30분엔 딱 한 번. 덤으로 울어 주는 법은 없어."],
+    [N, "normal", "본채 거실에 들어서자 등 뒤에서 요란한 소리가 난다. 뻐꾹, 뻐꾹…. 여섯 번."],
+    ["owner", "normal", "뻐꾸기시계야. 정각엔 시각만큼, 30분엔 딱 한 번. 덤으로 울어 주는 법은 없어."],
     ["owner", "normal", "시계는 저거 하나. 텔레비전은 고장. 창밖 봐, 눈 나오잖아. 종일 생방송이야."],
     ["planner", "playful", "자, MT의 전통! 휴대폰 전부 이 상자에 반납. 방금 생긴 전통임 ㅇㅅㅇ"],
-    ["soldier2", "breakdown", "휴가 나온 군인한테서 휴대폰을 뺏는 검까?! 이건 전쟁범죄임다…!!"],
-    ["planner", "playful", "그 손목시계도 넣을래? 오늘은 시간도 잊는 거야 ㅇㅅㅇ"],
+    ["soldier2", "breakdown", "휴가 나온 군인 폰을 뺏어여?! 제가 이러려고 나라 지킨 거 아님다!!!"],
+    ["planner", "playful", "그 손목시계도 넣을래? 오늘은 시간도 잊는 거야."],
     ["soldier2", "normal", "씻을 때도 안 푸는 검다. …맞을래여?"],
     ["planner", "shocked", "시계는 인정. 넣어 둬. 아니, 차고 있어 ㅇㅅㅇ;;"],
     [N, "normal", "철컥. 자물쇠가 잠기고, 열쇠는 {planner}의 주머니로 쏙 들어간다.", { sound: "impact" }],
     ["planner", "normal", "방은 나랑 {hero~}가 1번, 나머지 셋이 2번. 이의 없지?"],
-    ["soldier1", "surprised", "이의 있다! 왜 나는 휴가 와서도 선임과 같은 방이지?!"]
+    ["soldier1", "surprised", "이의 있다! 왜 휴가 와서까지 선임과 한 방… 아, 아닙니다! 영광입니다!!"]
   ], id("snow-01"));
 
   /* ── 눈싸움 ───────────────────────────────────────── */
@@ -112,7 +108,7 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
     ]
   });
   [
-    ["s1", "soldier1", "surprised", "크헉! 비, 비겁하다! 갈아입을 옷이 없는 사람을 노리다니!"],
+    ["s1", "soldier1", "surprised", "크헉!! 또 찔렸… 아니, 맞았다! 이 옷은 단벌이란 말이다!!!"],
     ["s2", "soldier2", "report", "엎드려!!! …죄송함다. 몸이 먼저 반응했슴다. 전원 일어나십쇼."],
     ["cam", "camera", "denial", "나 무죄라며…. 네가 무죄라고 했잖아…."]
   ].forEach(([key, character, emotion, text]) => story.push({
@@ -120,7 +116,7 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
     sound: "hit", enterEffect: "shake", nextStep: id("snow2-01")
   }));
   seq("snow2", "yardNight", [
-    ["camera", "denial", "퉤…. 여기 눈은 반이 솔잎이야…. 입에서 크리스마스 맛이 나…."],
+    ["camera", "denial", "눈에 솔잎이 반이야…. 나 지금 크리스마스트리 됐지…?"],
     [N, "normal", "그때 {planner}의 눈덩이가 기둥에 맞는다. 퍽이 아니라, 딱!", { sound: "impact" }],
     ["hero", "surprised", "소리가 왜 '딱'이야?! 너 안에 돌 넣었지?!"],
     ["planner", "playful", "순도 백 퍼센트 눈인데? 꽉 뭉치면 돌덩이야 ㅇㅅㅇ"]
@@ -132,27 +128,27 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
     ["hero", "determined", "(변호사 시험보다 어렵다. 3초만 한눈팔아도 고기가 유죄가 된다.)"],
     ["planner", "normal", "어, 김치가 없네. 내가 갔다 올게. 이병은 앉아 있어, 휴가잖아 ㅇㅅㅇ"],
     [N, "normal", "{planner~}가 집으로 들어간 사이, 마당에서 사건이 터졌다."],
-    ["soldier1", "surprised", "없다…. 내가 찜해 둔 마지막 삼겹살이 사라졌다!!", { bgm: "courtOpen", enterEffect: "shake", sound: "shock" }],
-    ["soldier1", "point", "범인은 {camera.full}! 불판 바로 옆에 앉아 있었다!"],
-    ["camera", "fear", "또 나야…?! 나 피고인 졸업한 지 얼마 안 됐는데…!"],
-    ["hero", "determined", "잠깐! 이 재판, 내가 변호한다. 집게는 든 채로!"],
-    ["hero", "normal", "(말을 하나 골라 '추궁하기'로 캐묻자. 증거는 없다. 다들 먹어 버렸으니까.)"]
+    ["soldier1", "surprised", "없다…! 내 마지막 삼겹살이 실종됐다! 시신도 없다! 완전범죄다!!!", { bgm: "courtOpen", enterEffect: "shake", sound: "shock" }],
+    ["soldier1", "point", "범인은 불판 옆에 계신 {soldier2.full}…! …님은 빼고 찾겠다!!!"],
+    ["camera", "fear", "나 아니야…! 나 이번엔 손도 안 뻗었어…!"],
+    ["hero", "determined", "잠깐!!! 이 재판, 전원 내가 변호한다! 집게는 든 채로!!"],
+    ["hero", "normal", "(말을 하나 골라 '추궁하기'로 캐묻자. 증거는 없다. 이미 구워졌으니까.)"]
   ], id("cross"));
 
   story.push({
     id: id("cross"), type: "crossExamination", character: "soldier1", background: "yardNight", emotion: "point",
-    bgm: "crossExam", title: "삼겹살 실종 사건 - {soldier1.full}",
+    bgm: "crossExam", noPresent: true, title: "삼겹살 실종 사건 - {soldier1.full}",
     statements: [
       { id: "m1", text: "불판 위의 마지막 한 점은 내 것이었다.", pressNextStep: id("cross-m1") },
-      { id: "m2", text: "{camera.full|은} 불판에서 가장 가까이 있었다.", pressNextStep: id("cross-m2") },
+      { id: "m2", text: "불판에 가장 가까운 분은… 선임이셨다. 이상이다.", pressNextStep: id("cross-m2") },
       { id: "m3", text: "그사이 집에 들어간 사람은 총무 하나뿐이다.", pressNextStep: id("cross-m3") },
       { id: "m4", text: "그리고 {hero}, 너는 내내 집게를 쥐고 있었지.", pressNextStep: id("cross-m4-01") }
-    ].map((s) => Object.assign(s, { contradictFailText: "내밀 증거가 없다. 증거는 이미 소화되고 있다." }))
+    ]
   });
   [
-    ["m1", "soldier1", "normal", "이름을 써 두진 않았다. 하지만 3분간 뜨겁게 바라보았지. 구두 계약이다."],
-    ["m2", "camera", "denial", "추워서 불 쬔 거야…. 고기는… 냄새만 두 그릇 먹었어…."],
-    ["m3", "soldier2", "report", "맞슴다! {planner~} 말고는 전원 마당에 있었슴다. 빠져나간 고기도 없슴다!"]
+    ["m1", "soldier1", "normal", "내 것이라는 증거는 없지. 하지만!! 내 것이 아니라는 증거도 없다!!!"],
+    ["m2", "soldier2", "normal", "추워서 불 쬔 검다. …맞을래여?"],
+    ["m3", "soldier2", "report", "맞슴다! {planner~} 말고는 전원 마당에 있었슴다. 제 메이플 계정을 걸고 맹세함다!!"]
   ].forEach(([key, character, emotion, text]) => story.push({
     id: id(`cross-${key}`), type: "dialogue", character, background: "yardNight", emotion, text, nextStep: id("cross")
   }));
@@ -160,10 +156,11 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
     ["hero", "determined", "그래! 난 한 번도 안 떠났어. 고기 한 점 한 점, 전부 내가 굽고 맛을…!"],
     ["soldier1", "dismissive", "맛을?", { bgm: null }],
     ["hero", "surprised", "(…익었나 보려고 하나 집어 먹었다. 방금. 그게… 마지막이었어?)", { sound: "realization" }],
-    ["hero", "normal", "…변호 측, 증언을 번복합니다. 범인은 변호인입니다.", { bgm: "prelude" }],
+    ["hero", "normal", "…변호 측, 증언을 번복합니다!! 범인은!!! 변호인입니다!!!!", { enterEffect: "shake", bgm: "prelude" }],
     ["soldier1", "dismissive", "자기 증언을 스스로 깨는 변호사라니. 살다 살다 처음 보는군."],
-    ["planner", "playful", "김치 왔다~ 어, {hero~}는 왜 눈밭에 무릎 꿇고 있어? ㅇㅅㅇ"],
-    ["soldier1", "point", "유죄다. 형량은 추가 고기 굽기, 그리고 설거지 전부."]
+    ["planner", "playful", "김치 왔다~ 어, {hero~}는 왜 눈밭에 무릎 꿇고 있어?"],
+    ["soldier1", "point", "유죄다. 형량은 추가 고기 굽기, 그리고 설거지 전부."],
+    ["hero", "normal", "(다시 불판 앞. 집 안에서 희미하게 뻐꾹, 일곱 번. 아직 일곱 시? 배는 열 시인데.)"]
   ], id("dish-01"));
 
   seq("dish", "kitchen", [
@@ -176,10 +173,10 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
     [N, "normal", "거실에 모여 귤을 까는데, 창밖 마을 스피커가 지직거린다."],
     [N, "normal", "\"아아, 이장입니다. 대설로 고갯길 통제합니다. 김 씨네 개도 또 탈출했습니다. 이상.\""],
     ["hero", "normal", "(8시 50분. 그 산더미를 치웠는데 아직 이것밖에 안 됐다니. 벌은 시간이 안 간다.)"],
-    ["soldier2", "report", "고립…! 그럼 복귀 불가…! 합법적 휴가 연장임다!!"],
+    ["soldier2", "report", "고립?! 부대 복귀 불가?! 폭설님 감사함다!!! 사랑함다!!!"],
     ["camera", "fear", "눈 오는 산장에 갇히다니…. 이런 데선 꼭 무슨 일이 나던데…."],
     ["planner", "playful", "변호사 있고, 검사 있고. 피고인만 뽑으면 되겠네 ㅇㅅㅇ"],
-    ["planner", "normal", "마당에서 고구마 굽자. 나 장작 좀 가지러 갔다 온다 ㅇㅅㅇ"]
+    ["planner", "normal", "마당에서 고구마 굽자. 나 장작 좀 가지러 갔다 온다."]
   ], id("roll-01"));
 
   /* ── 점호 ─────────────────────────────────────────── */
@@ -187,13 +184,13 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
     [N, "normal", "귤껍질이 산을 이룰 무렵. 삐비빅! {soldier2}의 손목이 울린다.", { sound: "realization" }],
     ["soldier2", "report", "점호!!!", { enterEffect: "shake" }],
     ["soldier1", "surprised", "이병 {soldier1.full}! 번호, 하나!!"],
-    ["hero", "surprised", "둘!! …(나는 왜 일어났지? 미필인데.)"],
+    ["hero", "surprised", "둘!!! …잠깐, 나는 왜 일어났지?! 미필인데?!"],
     [N, "normal", "{soldier2~}가 손목시계를 척 내밀고 경례한다. 찰칵! 즉석카메라가 번쩍인다.", { enterEffect: "flash", sound: "idea" }],
     [N, "normal", "{soldier2~}는 손목시계를 한 번 보고, 고개를 갸웃하더니, 톡톡 두드린다."],
     ["soldier2", "nervous", "아무것도 아님다. 휴가 나오더니 이 녀석도 군기가 빠졌슴다."],
     ["camera", "guilt", "{hero!}, 이 사진 너 줄게. 내가 여기 있는 거… 네 덕분이니까. 아직 하얗지만….", { evidenceGain: "c2PhotoRollcall" }],
     ["hero", "normal", "(찡해서 제대로 못 보고 안주머니에 넣는다. 부적 삼은 두툼한 첫 의뢰 편지 곁에.)"],
-    ["planner", "playful", "나 왔다. 장작 한 토막에 삼천 원이라고 써 있어서 그냥 옴 ㅇㅅㅇ 왜 다 서 있어?"],
+    ["planner", "playful", "나 왔다. 장작 한 토막에 삼천 원이라고 써 있어서 그냥 옴. 왜 다 서 있어?"],
     ["soldier1", "dismissive", "군사 기밀이다."],
     ["hero", "normal", "나 먼저 잘게…. 불판이랑 설거지가 뼈에 스몄어."]
   ], id("sleep-01"));
@@ -210,20 +207,20 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
 
   /* ── 덕루마블 ─────────────────────────────────────── */
   seq("game", "living1100", [
-    ["hero", "normal", "(현관에 벗어 둔 {planner}의 신발이 흠뻑 젖어 있다. 장작값에 울기라도 했나.)"],
+    ["hero", "normal", "(현관의 {planner~} 신발이 흠뻑 젖어 있다. 장작값 듣고 눈밭에 주저앉았나.)"],
     [N, "normal", "뻐꾹, 뻐꾹, 뻐꾹…. 새가 열한 번 울고 들어간다."],
     ["planner", "playful", "짠! 덕루마블! 은행은 내가 맡음. 총무니까 ㅇㅅㅇ"],
     ["camera", "normal", "어… 안 잤어…? 난 물 마시러…."],
     ["planner", "playful", "마침 잘 왔다! 한 장 찍어 줘. 뻐꾸기도 출연하게, 시계까지 나오게 ㅇㅅㅇ"],
     [N, "normal", "찰칵! 뻐꾸기는 출연을 거부했고, 시계만 찍혔다.", { enterEffect: "flash", sound: "idea" }],
-    ["planner", "normal", "이건 변호사님이 보관해. 증거 챙기는 게 직업이잖아 ㅇㅅㅇ", { evidenceGain: "c2PhotoGame" }],
+    ["planner", "normal", "이건 변호사님이 보관해. 증거 챙기는 게 직업이잖아.", { evidenceGain: "c2PhotoGame" }],
     ["camera", "normal", "둘 다 잘 나왔다…. 나 다시 잘게. 너무 늦게까지 하지 마…."]
   ], id("hotel-01"));
 
   seq("hotel", "living1100", [
     ["hero", "determined", "꽥꽥 호수도 샀고, 돈도 모았다. 내 땅에 호텔을 짓겠어!"],
     ["planner", "normal", "호텔 다 나갔어."],
-    ["hero", "surprised", "아무도 안 지었는데?!"],
+    ["hero", "surprised", "이의 있음!!! 아무도 안 지었는데?!?!"],
     ["planner", "playful", "성수기잖아 ㅇㅅㅇ"]
   ], id("stop-01"));
   seq("stop", "living1150", [

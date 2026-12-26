@@ -20,6 +20,8 @@ window.SCENARIO_BACKGROUND_BGM = {};
   const dir = "Source/Env/Chapter2/";
   const living = (file) => ({ name: "설야 펜션 거실", img: `${dir}${file}.jpg` });
   window.SCENARIO_BACKGROUNDS = {
+    exteriorDusk: { name: "설야 펜션 마당", img: `${dir}pension-exterior-dusk.jpg` },
+    yardTracks: { name: "설야 펜션 마당", img: `${dir}pension-yard-tracks.jpg` },
     yardNight: { name: "설야 펜션 마당", img: `${dir}pension-exterior-night.jpg` },
     yardMorning: { name: "설야 펜션 마당", img: `${dir}pension-yard-morning.jpg` },
     livingDay: living("pension-living-day"),
@@ -29,6 +31,10 @@ window.SCENARIO_BACKGROUND_BGM = {};
     living1100: living("pension-living-1100"),
     living1200: living("pension-living-1200"),
     livingMorning: living("pension-living-morning"),
+    livingNoon: living("pension-living-noon"),
+    livingNoonGame: living("pension-living-noon-game"),
+    kitchenDay: { name: "설야 펜션 주방", img: `${dir}pension-kitchen-day.jpg` },
+    roomDay: { name: "설야 펜션 방", img: `${dir}pension-room-day.jpg` },
     kitchen: { name: "설야 펜션 주방", img: `${dir}pension-kitchen.jpg` },
     room: { name: "설야 펜션 방", img: `${dir}pension-room.jpg` },
     annex: { name: "관리동", img: `${dir}annex-inside.jpg` }
@@ -42,12 +48,15 @@ window.SCENARIO_BACKGROUND_BGM = {};
       name: who.full,
       role: who.role,
       emoji: "🧑",
+      remote: !!who.remote, // 영상통화로 나오는 인물. 대본에 inPerson: true 를 적으면 직접 나온다.
       img: file(who.emotions.normal),
       emotions: Object.fromEntries(Object.entries(who.emotions).map(([emotion, name]) => [emotion, file(name)]))
     };
   }
 })();
 
+window.SCENARIO_LAYOUT = 2;
+window.SCENARIO_CREDITS_NOTE = "이 이야기의 사건과 동기는 모두 지어낸 것입니다. 현실의 총무는 무죄입니다.";
 window.SCENARIO_LABELS = { record: "사건 수첩", testimony: "심문 시작", debate: "전원 토론", guilty: "오 답", retry: "마지막 저장부터" };
 window.SCENARIO_RETRY_FROM_SAVE = true;
 

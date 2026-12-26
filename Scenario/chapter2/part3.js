@@ -6,7 +6,7 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
   const story = window.SCENARIO_STORY;
   if (story.some((n) => String(n.id).startsWith("c2-p3-"))) return;
 
-  let background = "livingMorning";
+  let background = "livingNoon";
   const id = (name) => `c2-p3-${name}`;
   /* 대사 묶음: [인물, 표정, 글, 덧붙일 필드]. 첫 장면은 <이름>-01, 마지막은 next 로 이어진다. */
   const talk = (name, lines, next) => lines.forEach(([character, emotion, text, extra], i) => story.push({
@@ -68,7 +68,7 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
   /* ───────── 2. 40분 ───────── */
   talk("clock", [
     ["hero", "determined", "{soldier1~}도 장부도 맞다면, 남는 건 하나야. 너희한테 열 시라고 알려 준 것."],
-    ["narrator", "normal", "모두의 눈이 벽으로 향한다. 뻐꾸기시계가 태연하게 똑딱거린다."],
+    ["narrator", "normal", "다들 벽을 올려다본다. 뻐꾸기시계는 시치미를 뚝 떼고 똑딱거린다."],
     ["planner", "playful", "에이, 저 시계? 지금 휴대폰이랑 딱 맞는데? ㅇㅅㅇ"],
     ["hero", "normal", "난 어젯밤을 묻는 거야. {soldier2!}, 네 점호 알람은 몇 시에 울려?"],
     ["soldier2", "report", "22시임다! 하루도 빼먹은 적 없슴다!"],
@@ -78,7 +78,7 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
   const photoRegions = [
     ["wallClock", "벽시계", 10, 7, 21, 28],
     ["wristWatch", "손목시계", 42, 35, 17, 14, "손목시계는 22:00. 점호 시각 그대로다. 이쪽은 어긋나지 않았어."],
-    ["window", "창문", 66, 8, 27, 18, "눈은 밤새 내렸다. 몇 시인지는 알려 주지 않아."],
+    ["window", "창문", 66, 8, 27, 18, "눈은 이때도 내리고 있었다. 하지만 몇 시인지는 알려 주지 않아."],
     ["sofa", "소파", 73, 28, 21, 15, "소파에서는 시간이 잘 가지만, 시각은 알 수 없다."],
     ["table", "탁자", 12, 42, 26, 12, "탁자 위의 컵은 죄가 없다. 시각을 알려 주는 걸 찾자."]
   ];
@@ -91,8 +91,8 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
   talk("watch", [
     ["hero", "objection", "손목시계는 22시. 그런데 벽시계는 9시 20분이야!", { bgm: "crossExam" }],
     ["soldier2", "nervous", "벽시계랑 달라서, 제 시계가 훈련 때 고장 난 줄 알았슴다. 그래서 진술은 벽시계로 했슴다."],
-    ["soldier2", "normal", "아침에 저절로 고쳐졌길래 보고도 드렸슴다. 다들 바빠 보였슴다."],
-    ["phone", "report", "그 시계, 본관이 확인함다! 이번엔 한 명씩 읽는 검다! …초까지 똑같슴다. 정상임다!"],
+    ["phone", "report", "그 시계, 본관이 확인함다! 지금 몇 시임까? …초까지 똑같슴다. 정상임다!"],
+    ["soldier2", "normal", "(손목시계에게) …군기 빠졌다고 해서 미안함다. 빠진 건 벽에 걸린 쪽이었슴다."],
     ["planner", "normal", "…근데 그런 사진도 있었어? 난 처음 보는데."],
     ["camera", "normal", "아… 너 장작 가지러 갔을 때 찍은 거라."],
     ["soldier1", "dismissive", "군사 기밀이라고 하지 않았나."],
@@ -112,21 +112,10 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
   talk("forty", [
     ["hero", "determined", "40분이야. 뻐꾸기가 열 번 울었을 때, 진짜 시각은 22시 40분이었어."],
     ["soldier1", "point", "22시 30분 점검보다 뒤로군. 들었나! 거짓말은 내가 아니라 시계가 했다!"],
-    ["planner", "serious", "근데 {hero!}, 어제만 손목시계가 빨랐던 거면? 벽시계는 지금 멀쩡하잖아."],
-    ["hero", "normal", "(손목시계 하나로는 부족하다. 어젯밤, 벽시계를 본 다른 순간….)"],
-    ["hero", "normal", "(설거지를 마치고 귤을 깔 때, 마을방송이 나왔다. 벽시계는 8시 50분.)", { background: "living0850", grayscale: true }]
-  ], "radio");
-
-  ask("radio", "evidencePrompt", "마을방송 때 벽시계는 8시 50분. 그 방송의 진짜 시각을 보여 줄 증거는?", {
-    correctEvidenceId: "c2CallLog", successNextStep: id("anchor-01"), successEffect: "objection",
-    failText: "(방송을 한 사람이 직접 적어 둔 시각이 있었는데….)"
-  });
+    ["planner", "serious", "점호 땐 느렸나 보지. 근데 게임할 때쯤엔 돌아왔을 수도 있잖아?"],
+  ], "anchor-01");
 
   talk("anchor", [
-    ["hero", "objection", "이장님 기록에는 21시 30분! 벽시계는 8시 50분! 여기서도 딱 40분이야!"],
-    ["phone", "surprised", "손목시계랑 이장님이 한편임다! 벽시계가 2대 1로 졌슴다!"],
-    ["planner", "playful", "알았어, 알았어. 초저녁엔 느렸나 보네."],
-    ["planner", "normal", "그래도 우리 게임할 때쯤엔 돌아왔을 수도 있잖아? 지금 맞는 것처럼."],
     ["hero", "normal", "“눈 그쳤네. 12시 10분 전이야.”", { background: "living1150", grayscale: true }],
   ], "snow");
 
@@ -139,7 +128,7 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
       { id: "g4", text: "이장의 기록으로 눈이 그친 때는 0시 30분" }
     ],
     correctPair: ["g2", "g4"], successNextStep: id("during-01"),
-    failText: "(게임 중에 일어난 일 하나를 골라, 벽시계와 이장님 기록을 비교하자.)"
+    failText: "(방송은 게임을 하기 전이다. 게임 '중에' 일어난 일을, 두 시계로 비교하자.)"
   });
 
   talk("during", [
@@ -157,7 +146,7 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
         pressText: "하나하나 셌다. 선임보다 늦게 일어날까 봐 생긴 버릇이다.",
         contradictFailText: "(증거로 깰 말이 아니다. 뻐꾸기가 언제, 몇 번 우는지 추궁하자.)" },
       { id: "b2", text: "나는 곧바로 일어나 화장실에 다녀왔다.",
-        pressText: "5분이다. 이등병의 용변은 5분을 넘지 않는다. 넘을 수 없다.",
+        pressText: "5분이다. 이등병의 용변은 5분을 넘지 않는다. 거실 불은 아직 켜져 있더군.",
         contradictFailText: "(화장실까지 증거로 따지지는 말자. 뻐꾸기 쪽을 추궁하자.)" },
       { id: "b3", text: "그 짧은 사이에 뻐꾸기가 또 한 번 울었다.",
         pressNextStep: id("again-01"),
@@ -194,7 +183,7 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
   /* ───────── 3. 이의 있음 ───────── */
   talk("pivot", [
     ["hero", "normal", "(그래. 내가 증인이다. 그래서 {planner~}만은 아니라고 생각했다.)", { bgm: null }],
-    ["hero", "normal", "(뻐꾸기가 열한 번 울었고, 게임을 시작했고, 사진도 찍었다. 내가 다 봤다.)"],
+    ["hero", "normal", "(다 내가 봤다. 하지만 시계가 틀렸다는 증거는, 내 말까지 겨눈다.)"],
     ["soldier1", "normal", "변호인. 나를 변호하겠다면 누구의 말이든 의심해라. 검사의 말도, 친구의 말도."],
     ["soldier1", "dismissive", "예외를 하나 두면, 거기가 구멍이다."],
     ["planner", "normal", "{hero!}, 말해 줘. 너 그때 누구랑 있었어?"]
@@ -207,15 +196,15 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
         contradictFailText: "(이장님이 직접 목소리를 들었다. 이 말은 단단해.)" },
       { character: "phone", emotion: "report", text: "사망 시각은 23시 4분임다. 시계 오차는 없슴다!", weakPoint: "23시 4분",
         contradictFailText: "({phone~}가 직접 비교한 시계다. 이 시각은 진짜야.)" },
-      { character: "soldier2", emotion: "nervous", text: "저희 셋은 라면을 먹고 방에 갔슴다. 진짬다.", weakPoint: "라면을 먹고",
+      { character: "soldier2", emotion: "nervous", text: "저희 셋은 라면 먹고 방에 갔슴다. 이건 맹세함다.", weakPoint: "라면 먹고",
         contradictFailText: "(셋이 라면을 먹은 건 사실이다. 이번엔 정말 진짜야.)" },
       { character: "camera", emotion: "fear", text: "내 게임 사진… 벽시계는 분명 11시 5분이었어.", weakPoint: "벽시계는 분명 11시 5분",
         contradictFailText: "(벽시계가 그렇게 '가리킨' 건 맞다. 그걸 진짜 시각으로 믿은 사람은?)" },
       { character: "planner", emotion: "playful", text: "내 증인은 {hero~}잖아. {hero~}는 거짓말 못 해.", weakPoint: "{hero~}는 거짓말 못 해",
         contradictFailText: "(거짓말은 아니다. 하지만 증인도 틀릴 수는 있다. 증인이 뭐라고 했지?)" },
       { character: "hero", emotion: "normal", text: "11시 4분에 나는 {planner~}랑 같이 있었어.", weakPoint: "11시 4분에",
-        contradictEvidenceId: "c2PhotoRollcall", contradictSuccessNextStep: id("self-01"),
-        contradictFailText: "(…이 말이다. 두 시계가 한 장에 찍힌 사진으로 깨야 해.)" }
+        contradictEvidenceId: "c2PhotoRollcall", contradictEvidenceIds: ["c2PhotoRollcall", "c2CallLog"], contradictSuccessNextStep: id("self-01"),
+        contradictFailText: "(…이 말이다. 벽시계가 느렸다는 걸 보여 주는 증거로 깨야 해.)" }
     ]
   });
 
@@ -228,18 +217,9 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
     ["hero", "normal", "11시요. 뻐꾸기가 열한 번 울었으니까요."],
     ["hero", "determined", "그 뻐꾸기시계는 정확했습니까."],
     ["hero", "surprised", "…아니요. 40분 느렸습니다."],
-    ["camera", "fear", "{hero!}…."],
+    ["camera", "fear", "{hero!}…. 그만해도 돼…."],
     ["hero", "determined", "두 사람이 함께 찍힌 이 사진. 벽시계는 11시 5분입니다. 진짜는 몇 시입니까."]
-  ], "real");
-
-  ask("real", "choice", "게임 사진이 찍힌 진짜 시각은?", {
-    emotion: "normal",
-    choices: [
-      { label: "22시 25분", wrong: true, failText: "(벽시계는 진짜보다 느렸다. 빼는 게 아니라 더해야 해.)" },
-      { label: "23시 5분", wrong: true, failText: "(그건 벽시계가 가리킨 그대로다. 그 시계는 40분 느렸어.)" },
-      { label: "23시 45분", nextStep: id("swear-01") }
-    ]
-  });
+  ], "swear-01");
 
   talk("swear", [
     ["hero", "normal", "…23시 45분입니다."],
@@ -262,9 +242,9 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
   talk("flip", [
     ["hero", "normal", "……모릅니다."],
     ["hero", "normal", "저는 {planner~}의 증인이 될 수 없습니다. …이상입니다."],
-    ["soldier1", "normal", "자기 증언을 스스로 깨는 변호사라. …이번 건, 삼겹살보다 훌륭했다."],
+    ["narrator", "normal", "{planner~}가 무언가 말하려다, 만다."],
     ["camera", "guilt", "그럼 내 사진은… 내가 가짜를 찍은 거야?"],
-    ["hero", "normal", "아니. 사진은 진짜야. 시계가 거짓말을 한 거야."],
+    ["hero", "normal", "아니. 넌 있는 그대로 찍었어. 그래서 내가 틀린 걸 알 수 있었던 거야."],
     ["camera", "fear", "{planner!}… 네가 그랬잖아. '시계까지 나오게' 찍어 달라고."],
     ["planner", "normal", "……."],
     ["hero", "determined", "(내 증언은 무너졌다. 그럼 셋이 라면을 먹던 시각도 다시 봐야 해.)"]
@@ -286,12 +266,13 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
     ["hero", "objection", "라면은 진짜 22시 55분부터 23시 25분까지! 23시 4분에 셋은 함께 주방에 있었어!", { bgm: "objection" }],
     ["soldier1", "surprised", "……내 결백의 근거가, 라면이라니."],
     ["soldier2", "report", "라면은 배신하지 않슴다."],
+    ["soldier1", "dismissive", "다들 우울해하지 마라. 방금 건 삼겹살 재판보다 훌륭했으니까."],
     ["phone", "surprised", "그럼 그 시각에 증인이 없는 사람은… 자고 있던 {hero~} 변호사님과…."],
-    ["hero", "normal", "시계를 돌린 사람을 찾으면 돼. 휴대폰을 걷은 뒤, 마을방송이 나오기 전에 늦춘 사람."],
-    ["camera", "normal", "그사이에 거실이 빈 건… 다 같이 마당에서 고기 구울 때뿐이야."]
+    ["hero", "normal", "시계를 돌린 사람을 찾으면 돼. 휴대폰을 걷은 뒤, 점호 전에 몰래 늦춘 사람."],
+    ["camera", "normal", "그사이에 혼자 집에 들어간 사람은… 고기 구울 때 한 명뿐이야."]
   ], "who");
 
-  ask("who", "choice", "고기 구울 때 집에 들어갔고, 게임이 끝난 뒤 마지막까지 거실에 있던 사람은?", {
+  ask("who", "choice", "고기 구울 때 집에 들어갔고, 게임이 끝난 뒤에도 거실에 남은 사람은?", {
     emotion: "normal", bgm: null,
     choices: [
       { label: "{soldier1.full}", wrong: true, failText: "(게임이 끝날 때 {soldier1~}는 방에서 자다 깼다. 거실에 없었어.)" },
@@ -315,12 +296,12 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
 
   ask("excuse1", "evidencePrompt", "'저녁 8시에 빌려 뒀다'는 말을 뒤집을 증거는?", {
     correctEvidenceId: "c2Ledger", successNextStep: id("ledger-01"), successEffect: "objection",
-    failText: "(남은 물건도 빌려준 물건도, 숟가락 하나까지 적어 두는 사람이 있었지.)"
+    failText: "(호텔 개수까지 세어 두고, 빌려준 물건은 전부 적는 사람이 있었지.)"
   });
 
   talk("ledger", [
     ["hero", "objection", "22시 30분 점검, '보드게임 1, 호텔 12개'! 그때 게임은 관리동에 있었어!"],
-    ["hero", "determined", "빌려 갔다는 줄도 없어. 숟가락 하나까지 적는 사람인데."],
+    ["hero", "determined", "빌려 갔다는 줄도 없어. 호텔 하나까지 세서 적는 사람인데."],
     ["planner", "normal", "……아, 맞다. 시간을 헷갈렸네."],
     ["soldier1", "dismissive", "헷갈렸다라. 시계를 돌린 사람이 할 말은 아니군."],
     ["planner", "serious", "점검 끝나고 갔어. 살아 있을 때 빌렸고, 주인이 깜빡하고 안 적었나 보지."],
@@ -332,9 +313,11 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
     failText: "(그가 쓰러진 '뒤에도' 상자가 그 방에 있었다는 흔적. 바닥이었나….)"
   });
 
+  background = "livingNoonGame";
   talk("floor", [
     ["hero", "objection", "난로 옆 핏자국은 한가운데가 네모나게 비어 있었어. 그 자리에 뭐가 있었을까?"],
-    ["phone", "report", "영상으로 크기를 재 봤슴다. 탁자 위의 그 게임 상자와 딱 맞슴다!"],
+    ["camera", "fear", "그 상자… 내 사진에 찍혀 있어. 네 옆에, 탁자 위에."],
+    ["phone", "report", "사진이랑 실물, 핏자국까지 전부 대조했슴다. 크기가 딱 맞슴다!"],
     ["hero", "determined", "피가 번질 때 상자는 거기 있었어. 치워진 건, 그 사람이 죽은 뒤야."],
     ["planner", "shocked", "…….", { effect: "shake" }],
     ["narrator", "normal", "{planner~}의 입꼬리가 처음으로 내려갔다가, 천천히 다시 올라간다."],
@@ -363,7 +346,7 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
     ["narrator", "normal", "관리동. 아무도 농담을 하지 않는다.", { background: "annex" }],
     ["hero", "normal", "…실례하겠습니다.", { background: "annex" }],
     ["narrator", "normal", "굳은 손가락 사이에서, 작고 빨간 것이 나온다.", { background: "annex", evidenceGain: "c2HotelPiece" }],
-    ["narrator", "normal", "거실로 돌아온다. {soldier2~}가 지키는 문 앞, {planner~}는 아까 그 자리에 앉아 있다."],
+    ["narrator", "normal", "{soldier2~}가 문 앞을 지키고 서 있다. {planner~}는 아까 그 자리에 그대로다."],
     ["planner", "normal", "……뭐 찾았어?"]
   ], "final");
 
@@ -375,7 +358,10 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
   talk("hotel", [
     ["hero", "objection", "그 사람이 쥐고 있던 빨간 호텔. 상자에 열하나, 손안에 하나. 합쳐서 열둘.", { bgm: "objection" }],
     ["hero", "determined", "그 사람은 이 상자를 열어 보다가 죽었어. 넌 하나가 모자란 게임을 들고 날 깨웠고."],
-    ["hero", "normal", "…그래서 어젯밤에, 내가 못 지은 거야.", { bgm: null }],
+    ["planner", "normal", "…내가 갔을 땐 이미 죽어 있었다면? 상자만 들고 나온 걸 수도 있잖아."],
+    ["hero", "determined", "셋은 주방에 있었고, 난 자고 있었어. 고갯길도 막혔고. 거기 갈 수 있던 건 너뿐이야."],
+    ["hero", "determined", "시계는 그 몇 시간 전에 돌려 뒀잖아. 상자를 언제 가져왔는지도 두 번 속였고."],
+    ["hero", "normal", "…하나 모자란 걸 들킬까 봐, 호텔을 아예 못 꺼내게 한 거야.", { bgm: null }],
     ["hero", "normal", "네가 그랬잖아. 호텔, 다 나갔다고."],
     ["narrator", "normal", "{planner~}는 탁자 위의 빨간 조각을 오래 바라본다. 웃음이 사라진다."]
   ], "truth-01");
@@ -393,7 +379,7 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
     ["hero", "surprised", "…그 익명의 편지. '반드시 {camera.full}의 무죄를 증명해 주세요.'"],
     ["planner", "truth2", "응. 내가 보냈어."],
     ["planner", "truth", "근데 {soldier1~}가 너무 빨리 눈치챘어. 재판이 거기서 끝나면 손진명은 안 나와."],
-    ["planner", "truth", "그래서 미리 시켜 뒀지. 검사가 판을 일찍 접으려 하면, 막으라고."],
+    ["planner", "truth", "그럴까 봐 미리 시켜 뒀지. 검사가 판을 일찍 접으려 하면, 막으라고."],
     ["soldier1", "dismissive", "막으라고 했을 뿐, 칼은 몰랐다는 건가."],
     ["planner", "truth", "어떻게 막을 거냐고 안 물어봤어. …안 물어본 것도, 내가 한 거야."],
     ["camera", "guilt", "그럼… 내가 그 의자에 앉게 될 것도 알고 있었어?"],
@@ -403,16 +389,19 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
     ["narrator", "normal", "{planner~}가 처음으로 먼저 눈을 피한다."],
     ["planner", "truth", "그 사람이 돈을 달라더라. 안 주면 다 말하겠다고. 그래서 여기로 MT를 잡았어."],
     ["planner", "truth", "사고로 끝나면 그걸로 됐어. 살인인 게 들키면, 이유가 있는 사람이 필요했고."],
-    ["soldier1", "normal", "……'넌 꼭 와야 됐다'던 게, 그 뜻이었군."],
-    ["planner", "truth2", "그 시계가 죽은 시각을 정확히 말해 줄 줄 알았지. 그래서 그 시각에 네가 필요했어."],
+    ["soldier2", "normal", "필요한 사람 아님다. 제 후임임다."],
+    ["soldier1", "normal", "……'넌 꼭 와야 됐거든'. 그게 그런 뜻이었나. …나는 반가웠는데."],
+    ["planner", "truth2", "스마트워치엔 죽은 시각이 남잖아. 그러니까 딱 그때, 네가 옆에 있어야 했어."],
     ["hero", "normal", "'그냥 옆에 있어 주면 돼.' …그게 이런 뜻이었어?"],
-    ["planner", "truth", "응. 넌 거짓말을 못 하니까. 네가 봤다고 하면 다들 믿으니까."],
-    ["planner", "truth", "제일 좋은 증인이었어. 그 증인이 자기 증언을 깰 줄은, 몰랐지만."],
+    ["planner", "truth", "제일 좋은 증인이었어. {soldier2~} 시계도, 네 말 한마디면 덮일 줄 알았지."],
+    ["soldier2", "normal", "…제 시계는 거짓말한 적 없슴다. 제가 안 믿어 준 검다."],
+    ["planner", "truth", "다들 {hero~} 말을 믿으니까. 넌 거짓말을 못 하잖아."],
     ["hero", "normal", "맞아. 난 거짓말 못 해. 그래서 너랑 같이 있었다고 한 거야.", { bgm: null }],
     ["hero", "normal", "…그래서 틀렸다고도 한 거고."],
+    ["camera", "guilt", "나, 화나…. 근데 어제 사진에선, 너 진짜로 웃고 있었어."],
     ["hero", "normal", "어제 말이야. 졸렸는데 일어났어. 네가 신나 보여서."],
     ["hero", "normal", "하나만 물을게. 그 게임, 재밌었어?"],
-    ["narrator", "normal", "모든 질문에 답을 준비해 둔 사람이, 답을 찾지 못한다."],
+    ["narrator", "normal", "무엇을 물어도 바로 받아치던 녀석이, 입을 열었다가 그냥 닫는다."],
     ["planner", "truth", "……재밌었어.", { bgm: "truth" }],
     ["planner", "truth", "그건, 계획에 없었어."],
     ["hero", "normal", "네 변호는 못 맡아. 나는 증인이니까. 대신 증인석에는 설게."],
@@ -423,22 +412,24 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
 
   talk("police", [
     ["narrator", "normal", "멀리서 제설차 소리가 들린다. 이윽고 현관문이 쾅 하고 열린다.", { sound: "doorOpen", bgm: null, effect: "shake" }],
-    ["phone", "sweating", "허윽… 허윽… 본관, 도착했슴다…! 제설차가 느려서 앞질러 뛰었슴다…!"],
+    ["phone", "sweating", "허윽… 허윽… 본관, 도착했슴다…! 제설차가 느려서 앞질러 뛰었슴다…!", { inPerson: true }],
     ["soldier2", "normal", "숨 쉬고 말하십쇼. 숨."],
-    ["phone", "normal", "…{planner.full} 씨. 같이 가 주셔야겠슴다."],
+    ["phone", "normal", "…{planner.full} 씨. 같이 가 주셔야겠슴다.", { inPerson: true }],
     ["narrator", "normal", "{planner~}는 일어나며 하얀 봉투를 {camera~}에게 건넨다."],
     ["planner", "truth", "남은 회비야. 라면값은 될 거야. …총무니까."],
+    ["planner", "truth", "{camera!}. …미안하다는 말은, 봉투에 못 넣었어."],
+    ["camera", "guilt", "…돈은 맡아 둘게. 그 말은, 네가 와서 직접 해."],
     ["planner", "truth2", "{hero!}. 그 편지, 아직 부적이라고 갖고 다녀?", { bgm: "taegyeongTruth" }],
     ["planner", "truth2", "봉투가 좀 두껍지 않냐고 했잖아, 내가. 그때."],
     ["planner", "truth2", "판을 짠 건 나지만, 판을 산 사람은 따로 있어."],
-    ["narrator", "normal", "문이 닫힌다. 아침에는 하나도 없던 발자국이, 마당에 길게 이어진다.", { background: "yardMorning", bgm: null }]
+    ["narrator", "normal", "문이 닫힌다. 아침에는 하나도 없던 발자국이, 마당에 길게 이어진다.", { background: "yardTracks", bgm: null }]
   ], "meal-01");
 
   /* ───────── 6. 다섯 번째 그릇 ───────── */
-  background = "kitchen";
+  background = "kitchenDay";
   talk("meal", [
     ["narrator", "normal", "그날 오후. 주방에서 냄비가 끓는다.", { bgm: "prelude" }],
-    ["soldier2", "report", "라면 다 됐슴다! 계란은 이번엔 공평하게 하나씩임다!"],
+    ["soldier2", "normal", "라면 다 됐슴다! 계란은 이번엔 공평하게 하나씩임다!"],
     ["narrator", "normal", "{camera~}가 그릇을 다섯 개 꺼내 놓고, 한참을 그대로 서 있다."],
     ["camera", "guilt", "……습관이 돼서."],
     ["hero", "normal", "그냥 두자."],
@@ -446,10 +437,10 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
     ["hero", "normal", "{soldier1!}, 근데 내 변호비는?"],
     ["soldier1", "point", "변호인에게 해 줄 말은 하나뿐이다. …입대나 하십시오."],
     ["soldier2", "normal", "자리는 아직 비어 있슴다."],
-    ["hero", "surprised", "(이등병 밑이면, 난 취사장 고양이한테도 경례해야 하잖아….)"]
+    ["hero", "surprised", "({soldier2~} 후임이면 {soldier1~} 밑이잖아. …삼겹살은 평생 못 먹겠네.)"]
   ], "leave-01");
 
-  background = "yardMorning";
+  background = "yardTracks";
   talk("leave", [
     ["narrator", "normal", "복귀할 시간. 두 군인이 눈길을 내려간다. 말은 없는데 발은 딱딱 맞는다."],
     ["soldier1", "normal", "변호인! ……구멍, 잘 막았다."],
@@ -457,7 +448,7 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
     ["narrator", "normal", "찰칵.", { effect: "flash" }]
   ], "letter-01");
 
-  background = "room";
+  background = "roomDay";
   talk("letter", [
     ["hero", "normal", "(짐을 싸다가 품 안의 봉투를 꺼냈다. 첫 의뢰 편지. 내 부적.)", { bgm: null }],
     ["hero", "normal", "(…두껍다. 종이 한 장치고는.)"],
@@ -469,9 +460,9 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
   story[story.length - 1].nextStep = "c2-ending";
 
   story.push(
-    { id: "c2-ending", type: "end", character: "narrator", background: "yardMorning", emotion: "normal", bgm: "title", autosave: true, credits: true,
-      text: "[제3부 완료 — 역전의 설야]\n{soldier1.full}의 혐의는 풀렸다. 다섯 번째 그릇은 아직 식탁 위에 있다." },
-    { id: "c2-bad-end", type: "end", gameOver: true, grayscale: true, character: "narrator", background: "livingMorning", emotion: "normal", bgm: null,
+    { id: "c2-ending", type: "end", character: "narrator", background: "yardTracks", emotion: "normal", bgm: "title", autosave: true, credits: true,
+      text: "[제3부 완료 — 역전의 설야]\n다섯 번째 그릇은 아직 식탁 위에 있다." },
+    { id: "c2-bad-end", type: "end", gameOver: true, grayscale: true, character: "narrator", background: "livingNoon", emotion: "normal", bgm: null,
       text: "[BAD END]\n길이 열릴 때까지 진실은 나오지 않았다. 뻐꾸기만 제시간에 울었다." }
   );
 
@@ -479,7 +470,7 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
   const { folder, emotions } = window.CHAPTER2_CAST.planner;
   const face = (emotion) => `Source/Character/${folder}/${emotions[emotion]}.png`;
   window.SCENARIO_EPILOGUE_LINES = [
-    { img: face("truth"), text: "{hero!}. 네가 네 증언까지 깰 줄은, 정말 몰랐어." },
+    { img: face("truth"), text: "{hero!}. 라면 말이야. 내 것도 끓였어? …아니다. 대답하지 마." },
     { img: face("truth"), text: "내 계획에서 틀린 건 두 개야. 호텔 하나랑, 너." },
     { img: face("truth2"), text: "영수증은 읽었지? 그럼 이제 너도 아는 거네." },
     { img: face("truth2"), text: "조심해. 그 사람은, 아직 판을 접지 않았거든." }

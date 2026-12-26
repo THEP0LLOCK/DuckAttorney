@@ -15,8 +15,8 @@ window.CHAPTER2_CAST = {
   camera: { given: "호연", full: "정호연", role: "친구", folder: "Suspect/정호연",
     emotions: { normal: "기본", fear: "공포", denial: "부정", guilt: "죄책감" } },
   planner: { given: "태경", full: "이태경", role: "총무", folder: "Witness/이태경",
-    emotions: { normal: "기본", playful: "장난", serious: "진지", shocked: "충격", truth: "진실", truth2: "진실_의뢰" } },
-  phone: { given: "재연", full: "김재연", role: "경찰 (영상통화)", folder: "Police/김재연",
+    emotions: { normal: "기본", playful: "장난", serious: "진지", shocked: "충격", truth: "챕터2/진실", truth2: "챕터2/진실_의뢰" } },
+  phone: { remote: true, given: "재연", full: "김재연", role: "경찰 (영상통화)", folder: "Police/김재연",
     emotions: { normal: "기본", surprised: "놀람", report: "보고", sweating: "진땀" } },
   owner: { given: "마두팔", full: "마두팔", role: "펜션 주인", folder: "Victim/마두팔",
     emotions: { normal: "기본" } }
