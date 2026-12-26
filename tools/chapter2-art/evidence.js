@@ -18,7 +18,7 @@ const polaroid = (rot, inner, cap) => table() + abs(102, 10, 696, 620, `backgrou
   + abs(0, 508, 696, 104, `${PEN};font-size:92px;line-height:104px;text-align:center;color:#22252e;letter-spacing:2px;transform:rotate(-1.5deg);filter:url(#ink)`, cap) + abs(0, 0, 694, 618, 'filter:url(#fibre);opacity:.16'));
 const img = (src, x, y, w, s = '') => `<img src="${src}" style="position:absolute;left:${x}px;top:${y}px;width:${w}px;${s}">`;
 const FL = 'filter:brightness(1.05) saturate(.96) contrast(1.02) drop-shadow(10px 6px 7px #1207028c)';
-exports.rollcall = () => polaroid(-2.2, img(T + 'room1.png', -4, 0, 657) + img(CH + 'Witness/이석희/보고.png', 40, 62, 960, FL) + img(T + 'wrist.png', 190, 262, 520, 'transform:rotate(4deg);filter:drop-shadow(6px 10px 10px #1207029c)'), '점호!');
+exports.rollcall = () => polaroid(-2.2, img(T + 'room1.png', -4, 0, 657) + img(CH + 'Witness/이석희/보고.png', -20, 78, 780, FL) + img(T + 'wrist.png', 78, 282, 440, 'transform:rotate(3deg);-webkit-mask:linear-gradient(90deg,#000 80%,#0000 97%);filter:drop-shadow(5px 8px 8px #1207029c)'), '점호!');
 exports.game = () => polaroid(1.8, img(T + 'room2.png', -4, 0, 657) + img(CH + 'Attorney/김동우/기본.png', 296, 124, 372, FL) + img(CH + 'Witness/이태경/싱글.png', 172, 96, 262, FL) + img(T + 'gametable.png', -4, 0, 657), '한판 더!');
 exports.watch = () => table() + `<svg width="900" height="640" style="position:absolute;${SH}" viewBox="0 0 900 640"><defs>
 <linearGradient id="st" x1="0" x2="1"><stop offset="0" stop-color="#15181c"/><stop offset=".25" stop-color="#3b424a"/><stop offset=".6" stop-color="#23282d"/><stop offset="1" stop-color="#0b0d10"/></linearGradient>

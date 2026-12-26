@@ -31,12 +31,14 @@ window.SCENARIO_BACKGROUND_BGM = {};
     living1100: living("pension-living-1100"),
     living1200: living("pension-living-1200"),
     livingMorning: living("pension-living-morning"),
+    living0800: living("pension-living-0800"),
     livingNoon: living("pension-living-noon"),
     livingNoonGame: living("pension-living-noon-game"),
     kitchenDay: { name: "설야 펜션 주방", img: `${dir}pension-kitchen-day.jpg` },
     roomDay: { name: "설야 펜션 방", img: `${dir}pension-room-day.jpg` },
     kitchen: { name: "설야 펜션 주방", img: `${dir}pension-kitchen.jpg` },
     room: { name: "설야 펜션 방", img: `${dir}pension-room.jpg` },
+    annexFound: { name: "관리동", img: `${dir}annex-found.jpg` },
     annex: { name: "관리동", img: `${dir}annex-inside.jpg` }
   };
 
@@ -62,8 +64,8 @@ window.SCENARIO_RETRY_FROM_SAVE = true;
 
 /* 체력이 다했을 때 나오는 두 장면. 뒤이어 c2-bad-end 로 간다. */
 window.SCENARIO_GUILTY = [
-  { character: "soldier1", background: "livingMorning", emotion: "dismissive", text: "…그만하자, {hero!}. 더 떠들어 봐야 서로 의심만 깊어진다." },
-  { character: "narrator", background: "livingMorning", emotion: "normal", text: "거실에 모인 다섯 명은 더 이상 서로의 말을 믿지 않았다." }
+  { character: "soldier1", background: "livingNoon", emotion: "dismissive", text: "…그만하자, {hero!}. 더 떠들어 봐야 서로 의심만 깊어진다." },
+  { character: "narrator", background: "livingNoon", emotion: "normal", text: "거실에 모인 다섯 명은 더 이상 서로의 말을 믿지 않았다." }
 ];
 
 window.SCENARIO_CREDITS_TITLE = { sub: "DUCK ATTORNEY : Snowbound", main: "덕몽재판 : 역전의 설야" };
