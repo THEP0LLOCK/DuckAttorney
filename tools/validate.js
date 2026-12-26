@@ -1,11 +1,13 @@
 /* 시나리오 그래프 무결성 검증기.
-   실행: node tools/validate.js
-   - story.js(1·2일차) + day3.js(3일차) + evidence.js 를 순서대로 로드해
+   실행: node tools/validate.js      (모든 챕터)
+         node tools/validate.js 2    (챕터 하나만)
+   - Scenario/chapters.js 에 적힌 순서대로 챕터의 파일을 로드해
      window.SCENARIO_STORY / window.SCENARIO_EVIDENCE 를 구성한 뒤 점검한다. */
 "use strict";
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
+const { spawnSync } = require("child_process");
 
 const root = path.resolve(__dirname, "..");
 const sandbox = { window: {}, console };
@@ -17,11 +19,30 @@ function load(rel) {
   vm.runInContext(code, sandbox, { filename: rel });
 }
 
-// 로드 순서: diagrams.js(지목 도면) → story.js(기본 증거/시나리오) → evidence.js(증거 병합) → day3.js(3일차 확장)
-load("Scenario/diagrams.js");
-load("Scenario/story.js");
-load("Scenario/evidence.js");
-load("Scenario/day3.js");
+load("Scenario/chapters.js");
+const chapters = sandbox.window.GAME_CHAPTERS;
+const chapterId = process.argv[2];
+
+// 챕터 번호가 없으면 챕터마다 따로 실행한다(전역 변수가 섞이지 않게).
+if (chapterId === undefined) {
+  const saveKeys = Object.values(chapters).map((c) => c.saveKey);
+  if (saveKeys.some((k) => !k) || new Set(saveKeys).size !== saveKeys.length) {
+    console.log("✗ chapters.js: saveKey 가 없거나 챕터끼리 겹침");
+    process.exitCode = 1;
+  }
+  for (const id of Object.keys(chapters)) {
+    const run = spawnSync(process.execPath, [__filename, id], { stdio: "inherit" });
+    if (run.status !== 0) process.exitCode = 1;
+  }
+  return;
+}
+if (!chapters[chapterId]) {
+  console.log(`✗ chapters.js 에 챕터 "${chapterId}" 가 없음`);
+  process.exitCode = 1;
+  return;
+}
+console.log(`\n=== 챕터 ${chapterId}: ${chapters[chapterId].title} ===`);
+chapters[chapterId].scripts.forEach(load);
 
 const story = sandbox.window.SCENARIO_STORY;
 const evidence = sandbox.window.SCENARIO_EVIDENCE;
@@ -89,6 +110,13 @@ story.forEach((n) => {
     if (outs.length === 0) warn.push(`노드 "${id}" (${n.type}) 에 다음 단계가 없음(막다른 길일 수 있음)`);
   }
 });
+
+// 2a) 챕터2부터는 id 앞에 챕터 번호를 붙인다(예: c2-d1-001, c2SealPhoto). 챕터1과 그림·기록이 섞이지 않게 한다.
+if (chapterId !== "1") {
+  const prefix = `c${chapterId}`;
+  [...byId.keys()].filter((id) => !id.startsWith(`${prefix}-`)).forEach((id) => problems.push(`장면 id "${id}" 가 "${prefix}-" 로 시작하지 않음`));
+  Object.keys(evidence).filter((id) => !id.startsWith(prefix)).forEach((id) => problems.push(`증거 id "${id}" 가 "${prefix}" 로 시작하지 않음`));
+}
 
 // 2b) 저장 마이그레이션 afterNodeId 검사: 노드가 존재하고 실제로 그 증거를 지급하는지
 const migrations = sandbox.window.SCENARIO_EVIDENCE_MIGRATIONS || [];
