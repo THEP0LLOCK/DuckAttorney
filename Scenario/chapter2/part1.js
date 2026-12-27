@@ -62,8 +62,8 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
     ["soldier2", "report", "상병 1호봉 {soldier2.full}! 계급장이 아직 빳빳함다. {hero~} 자리도 비워 뒀슴다."],
     ["planner", "playful", "{camera!}, 잘 왔고! {soldier2!}, 반갑고! {soldier1!}, 넌 꼭 와야 됐거든! {hero~}는 고기 굽고!"],
     ["hero", "normal", "({phone~}는 당직이라 못 왔다. 대신 고양이 팽이 사진을 열일곱 장 보냈다.)"],
-    ["camera", "normal", "{hero!}, 이거…. 무죄 답례로 수첩 샀어. 표지에 '사건 수첩'이라고 썼어…."],
-    ["hero", "normal", "(오른쪽 아래 '사건 수첩'을 누르면 펼쳐진다. 아직 텅 비었다. MT에서 쓸 일은 없겠지.)"]
+    ["camera", "normal", "{hero!}, 이거…. 무죄 답례로 수첩 샀어. 표지에 '법정기록'이라고 썼어…."],
+    ["hero", "normal", "(오른쪽 위 '법정기록'을 누르면 볼 수 있다. 아직 텅 비었다. MT에서 쓸 일은 없겠지.)"]
   ], id("annex-01"));
 
   /* ── 관리동 문간 ──────────────────────────────────── */

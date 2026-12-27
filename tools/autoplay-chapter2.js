@@ -34,13 +34,13 @@ module.exports = async function (page, { errors, shots }) {
   for (; steps < 12000; steps++) {
     /* 화면을 먼저 재고(글 넘침, 가로 넘침) 그다음 한 걸음 나아간다. */
     now = await page.evaluate(() => {
-      const s = GAME.state, n = GAME.node(), box = (q) => document.querySelector(q), talk = box("#talk"), acts = box("#acts"), bar = box("#bar").getBoundingClientRect();
-      const over = s.cover || s.locked ? 0 : Math.round(Math.max(box("#line").getBoundingClientRect().bottom - talk.getBoundingClientRect().bottom, bar.bottom - innerHeight, bar.right - innerWidth));
+      const s = GAME.state, n = GAME.node(), box = (q) => document.querySelector(q), talk = box("#talk"), acts = box("#acts"), shell = talk.getBoundingClientRect();
+      const over = s.cover || s.locked ? 0 : Math.round(Math.max(box("#line").getBoundingClientRect().bottom - shell.bottom, shell.bottom - innerHeight, shell.right - innerWidth));
       return { id: n.id, type: n.type, step: s.step, reply: !!s.reply, locked: s.locked, over, scroll: s.locked || acts.hidden ? 0 : acts.scrollHeight - acts.clientHeight, lives: s.lives, has: s.evidence.length };
     });
     const key = `${now.id}-${now.step}-${now.reply}`;
     if (now.over > 1) spill.set(key, `넘침 ${now.over}px`);
-    if (now.scroll > 4) spill.set(key, `조작판 스크롤 ${now.scroll}px`);
+    if (now.scroll > 4) spill.set(key, `선택지 스크롤 ${now.scroll}px`);
     if (shots && key !== last && !now.locked && (steps % 12 === 0 || now.type !== "dialogue")) { await page.waitForTimeout(300); await page.screenshot({ path: path.join(shots, `${String(steps).padStart(5, "0")}-${key}.jpg`), type: "jpeg", quality: 60 }); }
     last = key;
     now.result = await page.evaluate(() => __step());

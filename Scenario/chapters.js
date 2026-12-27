@@ -27,6 +27,7 @@ window.GAME_CHAPTERS = {
     title: "역전의 설야",
     page: "chapter2.html",
     poster: "Source/Img/Poster/chapter2-poster.jpg",
+    cover: "Source/Img/Title/chapter2-title.jpg",
     saveKey: "duckAttorney_ch2_save_v1",
     published: false,
     scripts: [
