@@ -279,9 +279,9 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
     title: "{soldier1.full}의 진술 — 불리한 기억",
     statements: [
       { id: "s1-a", text: "라면을 먹은 건 사실이다. 셋이 함께였지.",
-        pressText: "내 면만 불어 있었다. 이등병의 라면은 원래 그런 거라더군. …인정할 수 없다.",
+        pressText: "내 면만 불어 있었다. 일병의 라면은 원래 그런 거라더군. …인정할 수 없다.",
         contradictFailText: "세 사람 말이 전부 같아. 라면은 사실이야. 그 앞이 궁금한데." },
-      { id: "s1-b", text: "그 뒤로는 거의 방에 있었다. 증인은 {soldier2} 선임뿐이다.",
+      { id: "s1-b", text: "그 뒤로는 거의 방에 있었다. 증인은 {soldier2.full} 상병님뿐이다.",
         pressText: "불 끄고 누워 있었다. 증명할 방법은 없지. …불리한 진술이군.",
         contradictFailText: "의심스럽지만 이걸 뒤집을 증거는 없어. 라면을 먹기 전 얘기를 파 보자." },
       { id: "s1-c", text: "라면을 먹기 전? …방에 있었겠지. 기억이 안 난다.",

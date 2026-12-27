@@ -31,10 +31,10 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
     ["planner", "playful", "자자, 진행은 총무인 내가 할게. 공평하게 가자 ㅇㅅㅇ"],
     ["hero", "determined", "{soldier1!}, 저번 재판 때 네가 그랬지. '빠져나갈 구멍은 네가 막아라.'"],
     ["hero", "determined", "이번엔 네가 구멍에 빠졌네. 꺼내 줄게."],
-    ["soldier1", "dismissive", "……수임료는 기대하지 마라. 이등병 월급을 아나."],
+    ["soldier1", "dismissive", "……수임료는 기대하지 마라. 일병 월급을 아나."],
     ["soldier2", "report", "수임료는 제가 냄다! 건빵 두 봉지!"],
     ["soldier1", "surprised", "서, 선임께서 왜 제 수임료를…!"],
-    ["soldier2", "nervous", "이등병이 잡혀가면 제가 불침번을 두 번 섬다. …그리고 제 후임은, 안 그랬슴다."],
+    ["soldier2", "nervous", "일병이 잡혀가면 상병이 불침번을 두 번 섬다. …그리고 제 후임은, 안 그랬슴다."],
     ["narrator", "normal", "두 군인이 서로 반대쪽 벽을 본다. 귀가 둘 다 빨갛다."]
   ], "call-01");
 
@@ -123,7 +123,7 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
         pressText: "하나하나 셌다. 선임보다 늦게 일어날까 봐 생긴 버릇이다.",
         contradictFailText: "(증거로 깰 말이 아니다. 뻐꾸기가 언제, 몇 번 우는지 추궁하자.)" },
       { id: "b2", text: "나는 곧바로 일어나 화장실에 다녀왔다.",
-        pressText: "5분이다. 이등병의 용변은 5분을 넘지 않는다. 문틈으로 거실 불빛은 봤다. 누가 있는지는 못 봤고.",
+        pressText: "5분이다. 일병의 용변은 5분을 넘지 않는다. 문틈으로 거실 불빛은 봤다. 누가 있는지는 못 봤고.",
         contradictFailText: "(화장실까지 증거로 따지지는 말자. 뻐꾸기 쪽을 추궁하자.)" },
       { id: "b3", text: "그 짧은 사이에 뻐꾸기가 또 한 번 울었다.",
         pressNextStep: id("again-01"),
@@ -151,7 +151,7 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
 
   talk("hands", [
     ["hero", "determined", "누가 바늘을 앞으로 돌린 거야. 12시 30분을 지나는 순간, 뻐꾸기가 한 번 울었고."],
-    ["soldier1", "point", "휴대폰도 없는 밤에 딱 40분을 돌렸다. 처음에 늦춘 자거나, 맞는 시계를 찬 {soldier2} 선임이거나."],
+    ["soldier1", "point", "휴대폰도 없는 밤에 딱 40분을 돌렸다. 처음에 늦춘 자거나, 맞는 시계를 찬 {soldier2.full} 상병님이거나."],
     ["soldier2", "nervous", "저, 저는 자고 있었슴다!"],
     ["soldier1", "normal", "사실이다. 내가 방을 나갈 때도 돌아올 때도 코를 골고 계셨다. 남는 건 처음에 늦춘 자뿐이군."],
     ["hero", "surprised", "(게임이 끝나고, 나는 먼저 자러 갔다. 거실의 불은 아직 켜져 있었다.)"],

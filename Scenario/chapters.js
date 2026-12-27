@@ -5,6 +5,8 @@
    - scripts   : 위에서 아래 순서대로 불러온다. 다른 챕터의 파일은 불러오지 않는다.
    - saveKey   : 저장 칸 이름. 챕터끼리 절대 겹치면 안 된다.
                  공개한 뒤에는 바꾸지 않는다(플레이어의 저장이 사라짐).
+   - page      : 이 챕터만의 화면 파일. 없으면 index.html 의 엔진을 쓴다.
+                 주소 뒤에 ?chapter=2 를 붙여도 이 파일로 넘어간다.
    - published : true 면 에피소드 선택 화면에 나온다.
                  false 여도 주소 뒤에 ?chapter=2 를 붙이면 개발용으로 열 수 있다.
 ===================================================================== */
@@ -23,6 +25,7 @@ window.GAME_CHAPTERS = {
   },
   2: {
     title: "역전의 설야",
+    page: "chapter2.html",
     poster: "Source/Img/Poster/chapter2-poster.jpg",
     saveKey: "duckAttorney_ch2_save_v1",
     published: false,

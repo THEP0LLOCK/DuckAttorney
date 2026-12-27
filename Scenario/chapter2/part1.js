@@ -48,22 +48,22 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
   });
   [
     ["side", "normal", "멀쩡하다! 흉터는 검사의 훈장이지. …재채기할 때만 조금 운다."],
-    ["army", "dismissive", "법정에선 내가 제일 높았는데, 여기선 취사장 고양이도 내 선임이더군."],
+    ["army", "dismissive", "법정에선 내가 제일 높았는데, 일병 3호봉인 지금도 취사장 고양이가 선임이더군."],
     ["fat", "surprised", "맛있을 리가! …세 그릇씩 먹는 건 어디까지나 증거 인멸이다."]
   ].forEach(([key, emotion, text]) => story.push({
     id: id(`greet-${key}`), type: "dialogue", character: "soldier1", background: "exteriorDusk", emotion, text, nextStep: id("arrive2-01")
   }));
 
   seq("arrive2", "exteriorDusk", [
-    ["soldier2", "normal", "{soldier1.full} 이병."],
-    ["soldier1", "surprised", "이병! {soldier1.full}!!", { effect: "shake" }],
+    ["soldier2", "normal", "{soldier1.full} 일병."],
+    ["soldier1", "surprised", "일병! {soldier1.full}!!", { effect: "shake" }],
     ["hero", "normal", "(책상을 내리치던 그 검사가… 차렷 자세로 눈을 맞고 있다.)"],
     ["hero", "normal", "{soldier2} 너, 나한테 후임으로 오라더니 진짜 후임이 생겼네."],
-    ["soldier2", "report", "{hero~} 자리도 비워 뒀슴다."],
+    ["soldier2", "report", "상병 1호봉 {soldier2.full}! 계급장이 아직 빳빳함다. {hero~} 자리도 비워 뒀슴다."],
     ["planner", "playful", "{camera!}, 잘 왔고! {soldier2!}, 반갑고! {soldier1!}, 넌 꼭 와야 됐거든! {hero~}는 고기 굽고!"],
     ["hero", "normal", "({phone~}는 당직이라 못 왔다. 대신 고양이 팽이 사진을 열일곱 장 보냈다.)"],
     ["camera", "normal", "{hero!}, 이거…. 무죄 답례로 수첩 샀어. 표지에 '사건 수첩'이라고 썼어…."],
-    ["hero", "normal", "(오른쪽 위 '사건 수첩'을 누르면 펼쳐진다. 아직 텅 비었다. MT에서 쓸 일은 없겠지.)"]
+    ["hero", "normal", "(오른쪽 아래 '사건 수첩'을 누르면 펼쳐진다. 아직 텅 비었다. MT에서 쓸 일은 없겠지.)"]
   ], id("annex-01"));
 
   /* ── 관리동 문간 ──────────────────────────────────── */
@@ -126,7 +126,7 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
   seq("bbq", "yardNight", [
     ["planner", "playful", "휴전! 고기 먹자! {hero!}, 넌 오늘 끝까지 불판 담당 ㅇㅅㅇ"],
     ["hero", "determined", "(변호사 시험보다 어렵다. 3초만 한눈팔아도 고기가 유죄가 된다.)"],
-    ["planner", "normal", "어, 김치가 없네. 내가 갔다 올게. 이병은 앉아 있어, 휴가잖아 ㅇㅅㅇ"],
+    ["planner", "normal", "어, 김치가 없네. 내가 갔다 올게. 군인은 앉아 있어, 휴가잖아 ㅇㅅㅇ"],
     [N, "normal", "{planner~}가 집으로 들어간 사이, 마당에서 사건이 터졌다."],
     ["soldier1", "surprised", "없다…! 내 마지막 삼겹살이 실종됐다! 시신도 없다! 완전범죄다!!!", { bgm: "courtOpen", enterEffect: "shake", sound: "shock" }],
     ["soldier1", "point", "범인은 불판 옆에 계신 {soldier2.full}…! …님은 빼고 찾겠다!!!"],
@@ -140,7 +140,7 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
     bgm: "crossExam", noPresent: true, title: "삼겹살 실종 사건 - {soldier1.full}",
     statements: [
       { id: "m1", text: "불판 위의 마지막 한 점은 내 것이었다.", pressNextStep: id("cross-m1") },
-      { id: "m2", text: "불판에 가장 가까운 분은… 선임이셨다. 이상이다.", pressNextStep: id("cross-m2") },
+      { id: "m2", text: "불판에 가장 가까운 분은… 상병님이셨다. 이상이다.", pressNextStep: id("cross-m2") },
       { id: "m3", text: "그사이 집에 들어간 사람은 총무 하나뿐이다.", pressNextStep: id("cross-m3") },
       { id: "m4", text: "그리고 {hero}, 너는 내내 집게를 쥐고 있었지.", pressNextStep: id("cross-m4-01") }
     ]
@@ -190,7 +190,7 @@ window.SCENARIO_STORY = window.SCENARIO_STORY || [];
   seq("roll", "living0920", [
     [N, "normal", "귤껍질이 산을 이룰 무렵. 삐비빅! {soldier2}의 손목이 울린다.", { sound: "realization" }],
     ["soldier2", "report", "점호!!!", { enterEffect: "shake" }],
-    ["soldier1", "surprised", "이병 {soldier1.full}! 번호, 하나!!"],
+    ["soldier1", "surprised", "일병 {soldier1.full}! 번호, 하나!!"],
     ["hero", "surprised", "둘!!! …잠깐, 나는 왜 일어났지?! 미필인데?!"],
     [N, "normal", "{soldier2~}가 손목시계를 척 내밀고 경례한다. 찰칵! 즉석카메라가 번쩍인다.", { enterEffect: "flash", sound: "idea" }],
     [N, "normal", "{soldier2~}는 손목시계를 한 번 보고, 고개를 갸웃하더니, 톡톡 두드린다."],

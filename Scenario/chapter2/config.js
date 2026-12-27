@@ -42,6 +42,21 @@ window.SCENARIO_BACKGROUND_BGM = {};
     annex: { name: "관리동", img: `${dir}annex-inside.jpg` }
   };
 
+  /* 벽시계가 보이는 배경에서 화면 왼쪽 위의 작은 뻐꾸기시계가 가리키는 시각. 배경 그림 속 시계와 같아야 한다. */
+  const clocks = {
+    living0800: [8, 0],
+    living0850: [8, 50],
+    living0920: [9, 20],
+    living1100: [11, 0],
+    living1150: [11, 50],
+    living1200: [12, 0],
+    livingMorning: [8, 14],
+    livingNoon: [12, 10],
+    livingNoonGame: [12, 10]
+  };
+  for (const [key, time] of Object.entries(clocks)) window.SCENARIO_BACKGROUNDS[key].clock = time;
+  for (const key of ["exteriorDusk", "yardNight"]) window.SCENARIO_BACKGROUNDS[key].snow = true;
+
   /* 배역표(cast.js)를 게임의 인물 형식으로 바꾼다. */
   window.SCENARIO_CHARACTERS = {};
   for (const [key, who] of Object.entries(window.CHAPTER2_CAST)) {
@@ -52,15 +67,16 @@ window.SCENARIO_BACKGROUND_BGM = {};
       emoji: "🧑",
       remote: !!who.remote, // 영상통화로 나오는 인물. 대본에 inPerson: true 를 적으면 직접 나온다.
       img: file(who.emotions.normal),
+      face: who.face,
       emotions: Object.fromEntries(Object.entries(who.emotions).map(([emotion, name]) => [emotion, file(name)]))
     };
   }
 })();
 
-window.SCENARIO_LAYOUT = 2;
 window.SCENARIO_CREDITS_NOTE = "이 이야기의 사건과 동기는 모두 지어낸 것입니다. 현실의 총무는 무죄입니다.";
-window.SCENARIO_LABELS = { record: "사건 수첩", testimony: "심문 시작", debate: "전원 토론", guilty: "오 답", retry: "마지막 저장부터" };
-window.SCENARIO_RETRY_FROM_SAVE = true;
+
+/* 이 장면에 들어가면 화면 가득 시계가 나와 바늘이 돌아간다: [처음 시각, 나중 시각]. */
+window.SCENARIO_CLOCK_TURN = { "c2-p3-forty-01": [[10, 0], [10, 40]] };
 
 /* 체력이 다했을 때 나오는 두 장면. 뒤이어 c2-bad-end 로 간다. */
 window.SCENARIO_GUILTY = [
