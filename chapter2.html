@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>덕몽재판 : 역전의 설야</title>
+<meta name="claude:search" content="브라우저에서 플레이하는 한국어 추리 비주얼 노벨. 눈에 갇힌 펜션의 밀실 사건을 조사하고 심문하며, 토론에서 모순을 찾아 증거를 제시한다.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@700&family=Nanum+Myeongjo:wght@700;800&display=swap">
+<link rel="stylesheet" href="Engine/chapter2.css">
+</head>
+<body>
+<div id="app">
+  <div id="scene" aria-hidden="true">
+    <div id="bg"></div>
+    <canvas id="snow"></canvas>
+    <div id="cast"></div>
+  </div>
+  <div id="top">
+    <button class="plate" id="press" data-a="press" hidden>추궁한다<kbd>Q</kbd></button>
+    <div class="gauge" id="gauge" role="img" hidden></div>
+    <button class="plate" id="record" data-a="book">법정기록<kbd>R</kbd></button>
+  </div>
+  <main id="acts" hidden></main>
+  <section id="talk">
+    <div id="name"></div>
+    <nav id="tabs" aria-label="게임 메뉴">
+      <button data-a="log">지난 대사</button><button data-a="auto" aria-pressed="false">자동</button><button data-a="skip" aria-pressed="false">넘기기</button><button data-a="menu">메뉴</button>
+    </nav>
+    <p id="line"></p>
+    <button id="prev" data-a="prev" aria-label="앞 증언" hidden></button>
+    <button id="next" data-a="next" aria-label="다음 증언" hidden></button>
+    <span id="count"></span>
+    <span id="caret" aria-hidden="true"></span>
+  </section>
+  <div id="fx" aria-hidden="true"></div>
+  <div id="sheet" hidden></div>
+  <div id="cover" hidden></div>
+  <div id="voice" aria-live="polite"></div>
+  <div id="note" role="status"></div>
+</div>
+<script src="Scenario/chapters.js"></script>
+<script>
+/* 불러올 대본은 Scenario/chapters.js 의 2번 챕터에 적혀 있다. */
+window.GAME_CHAPTERS[2].scripts.forEach(function (src) { document.write('<script src="' + src + '"><\/script>'); });
+</script>
+<script src="Engine/sound.js"></script>
+<script src="Engine/chapter2.js"></script>
+</body>
+</html>
