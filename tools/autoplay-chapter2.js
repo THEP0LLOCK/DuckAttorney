@@ -12,7 +12,7 @@ module.exports = async function (page, { errors, shots }) {
     G.config.speed = 3; G.restart();
     window.__step = () => {
       const s = G.state, n = G.node();
-      if (s.cover === "part") { document.querySelector("#cover").click(); return "ok"; }
+      if (s.cover === "part") { document.querySelector("#cover").click(); return s.cover ? "wait" : "ok"; }
       if (s.locked) return "wait";
       if (s.typing || s.reply) { G.advance(); return "ok"; }
       const count = visits[n.id] = (visits[n.id] || 0) + 1;

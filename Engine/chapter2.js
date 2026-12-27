@@ -20,7 +20,7 @@
   }));
 
   const state = {
-    id: first, evidence: [], lives: LIVES, bgm: null, log: [], met: [],
+    id: first, evidence: [], lives: LIVES, bgm: null, log: [], met: [], looked: [],
     typing: false, locked: false, step: 0, reply: null, picks: [], spot: null, proof: null,
     presenting: false, held: false, auto: false, skip: false, cover: "home", sheet: null
   };
@@ -35,25 +35,28 @@
   };
   const config = { speed: 2, bgm: true, fx: true, ...store.get(`${SAVE}_set`) };
   const seen = new Set(store.get(`${SAVE}_seen`) || []);
-  const snapshot = () => ({ currentId: state.id, evidenceIds: state.evidence, lives: state.lives, bgm: state.bgm, met: state.met, at: Date.now() });
+  const snapshot = () => ({ currentId: state.id, evidenceIds: state.evidence, lives: state.lives, bgm: state.bgm, met: state.met, looked: state.looked, at: Date.now() });
+  const snapshotOf = (data) => ({ ...data, at: Date.now() });
   const usable = (data) => !!data && story.has(String(data.currentId));
   function keep(n) {
     if (n.gameOver || String(n.id).startsWith("sys-") || !state.lives) return;
     store.set(SAVE, snapshot());
     if (n.autosave || n.dayBreak) store.set(`${SAVE}_cp`, snapshot());
   }
-  function restore(data) {
+  function restore(data, fromSlot) {
     if (!usable(data)) { note("저장된 곳이 없습니다."); return; }
     state.evidence = (data.evidenceIds || []).filter((id) => PROOF[id]);
     state.lives = Math.min(LIVES, Math.max(1, data.lives || LIVES));
-    state.met = data.met || []; state.log = [];
+    state.met = data.met || []; state.looked = data.looked || []; state.log = [];
+    /* 다른 판을 열었으면 되돌아갈 지점도 그 판의 것으로 바꾼다. */
+    if (fromSlot || !usable(store.get(`${SAVE}_cp`))) store.set(`${SAVE}_cp`, snapshotOf(data));
     closeSheet(true); uncover();
     state.bgm = data.bgm ?? null;
     SOUND.music(state.bgm);
     go(data.currentId);
   }
   function restart() {
-    Object.assign(state, { evidence: [], lives: LIVES, bgm: null, log: [], met: [] });
+    Object.assign(state, { evidence: [], lives: LIVES, bgm: null, log: [], met: [], looked: [] });
     uncover(); go(first);
   }
   function retry() {
@@ -70,6 +73,7 @@
   function go(id) {
     if (!story.has(String(id))) { note("다음 장면을 찾을 수 없습니다."); return; }
     turn++; timers.forEach(clearTimeout); timers = []; clearInterval(typer); clearTimeout(countdown);
+    $("#fx .got")?.remove();
     Object.assign(state, { id, step: 0, reply: null, picks: [], spot: null, presenting: false, held: false, locked: false, typing: false });
     $("#panel").classList.remove("ready");
     const n = node();
@@ -131,11 +135,12 @@
   function spoken() {
     clearInterval(typer); state.typing = false;
     const n = node(), line = current(), el = $("#line"), at = line.weak ? line.text.indexOf(line.weak) : -1;
-    el.innerHTML = at < 0 ? esc(line.text) : `${esc(line.text.slice(0, at))}<mark data-a="object">${esc(line.weak)}</mark>${esc(line.text.slice(at + line.weak.length))}`;
-    $("#panel").classList.add("ready");
+    el.innerHTML = n.gameOver ? `<b class="over">BAD END</b>${esc(line.text.replace(/^\[BAD END\]\s*/, ""))}` : at < 0 ? esc(line.text) : `${esc(line.text.slice(0, at))}<mark data-a="object">${esc(line.weak)}</mark>${esc(line.text.slice(at + line.weak.length))}`;
+    $("#panel").classList.add("ready"); $("#voice").textContent = $("#name").textContent + " " + line.text;
     if (n.evidenceGain && !state.evidence.includes(n.evidenceGain)) {
       state.evidence.push(n.evidenceGain); keep(n); SOUND.play("gain");
-      note(`${PROOF[n.evidenceGain].name}, 사건 수첩에 넣었다`);
+      const got = PROOF[n.evidenceGain];
+      effect(`<div class="got"><div class="photo"><img alt="" src="Source/Evidence/${esc(got.id)}.png"><b>${esc(got.name)}</b></div><span>사건 수첩에 넣었다</span></div>`, 2000);
       const book = $("#bookBtn"); book.classList.remove("new"); void book.offsetWidth; book.classList.add("new");
       toggle("skip", false);
     }
@@ -167,6 +172,7 @@
     else if (n.type === "crossExamination") move(1);
   }
   function reply(character, text, after, emotion) {
+    toggle("skip", false);
     state.reply = { character, text, emotion: emotion || (character === "hero" ? "surprised" : node().emotion), after };
     say();
   }
@@ -195,6 +201,7 @@
     const c = node().choices?.[index];
     if (!c || state.locked || state.typing || state.reply) return;
     if (c.wrong) { fail(c.failText, c.nextStep); return; }
+    if (!c.doneEvidence) state.looked.push(String(c.nextStep));
     SOUND.play("tap"); leave(c.nextStep, c.effect);
   }
   const isDone = (c) => !!c.doneEvidence && state.evidence.includes(c.doneEvidence);
@@ -208,7 +215,7 @@
   }
   function present(id) {
     const n = node(), s = n.type === "evidencePrompt" ? n : statement();
-    if (!s || state.locked) return;
+    if (!s || state.locked || state.reply) return;
     closeSheet(true); state.presenting = false; clearTimeout(countdown);
     const right = n.type === "evidencePrompt" ? [n.correctEvidenceId] : [s.contradictEvidenceId, ...(s.contradictEvidenceIds || [])];
     if (right.includes(id)) { leave(n.type === "evidencePrompt" ? n.successNextStep : s.contradictSuccessNextStep, "objection"); return; }
@@ -243,14 +250,15 @@
   };
   function clockFace([hour, minute], id) {
     const h = (hour % 12) * 30 + minute / 2, m = minute * 6;
-    return `<svg ${id ? `id="${id}"` : ""} viewBox="0 0 54 64" aria-hidden="true"><path d="M27 2 3 20v5h4v30h40V25h4v-5z" fill="#9b5b32"/><path d="M27 1 1 20l4 4L27 9l22 15 4-4z" fill="#f4f6f8"/><rect x="22" y="13" width="10" height="9" rx="4" fill="#4a2817"/><circle cx="27" cy="39" r="14.5" fill="#fff8e6"/><g stroke="#1b2336" stroke-linecap="round"><path class="hh" d="M27 39v-7.5" stroke-width="3.2" transform="rotate(${h} 27 39)"/><path class="mm" d="M27 39V28" stroke-width="2" transform="rotate(${m} 27 39)"/></g><path d="M20 56v7M34 56v5" stroke="#c9a15c" stroke-width="2.5"/></svg>`;
+    return `<svg ${id ? `id="${id}"` : ""} viewBox="0 0 54 64" aria-hidden="true"><path d="M27 2 3 20v5h4v30h40V25h4v-5z" fill="#9b5b32"/><path d="M27 1 1 20l4 4L27 9l22 15 4-4z" fill="#f4f6f8"/><rect x="22" y="13" width="10" height="9" rx="4" fill="#4a2817"/><g class="bird"><circle cx="27" cy="18.5" r="3.6" fill="#3f8fd2"/><path d="M27 18l4.6 1.3L27 21z" fill="#ffc85e"/><circle cx="26" cy="17.4" r=".8" fill="#1b2336"/></g><circle cx="27" cy="39" r="14.5" fill="#fff8e6"/><g stroke="#1b2336" stroke-linecap="round"><path class="hh" d="M27 39v-7.5" stroke-width="3.2" transform="rotate(${h} 27 39)"/><path class="mm" d="M27 39V28" stroke-width="2" transform="rotate(${m} 27 39)"/></g><path d="M20 56v7M34 56v5" stroke="#c9a15c" stroke-width="2.5"/></svg>`;
   }
   const tense = (n) => !["dialogue", "end"].includes(n.type) && !(n.type === "choice" && !n.choices.some((c) => c.wrong));
+  const lampHtml = () => Array.from({ length: LIVES }, (_, i) => `<i class="${i >= state.lives ? "out" : ""}"></i>`).join("");
   function drawHud() {
     const n = node(), place = PLACES[n.background];
     $("#place").innerHTML = place ? `${place.clock ? clockFace(place.clock) : ""}<span>${esc(place.name.replace("설야 펜션 ", ""))}</span>` : "";
     const lamps = $("#lamps");
-    lamps.classList.toggle("off", !(tense(n) && !n.noPresent) && !state.locked);
+    lamps.classList.toggle("off", !(tense(n) && !n.noPresent) && !state.locked && !n.gameOver);
     lamps.setAttribute("aria-label", `남은 기회 ${state.lives}번`);
     if (lamps.children.length !== LIVES) lamps.innerHTML = "<i></i>".repeat(LIVES);
     [...lamps.children].forEach((lamp, i) => lamp.classList.toggle("out", i >= state.lives));
@@ -304,7 +312,7 @@
     if (!listening) {
       if (n.type === "choice" && !state.typing) {
         const spots = n.choices.some((c) => c.doneEvidence);
-        const list = n.choices.map((c, i) => isShown(c) ? `<button class="opt${isDone(c) ? " done" : ""}${c.needsEvidence ? " exit" : ""}" data-a="choose" data-i="${i}">${esc(c.label)}</button>` : "").join("");
+        const list = n.choices.map((c, i) => isShown(c) ? `<button class="opt${isDone(c) || (spots && state.looked.includes(String(c.nextStep))) ? " done" : ""}${c.needsEvidence ? " exit" : ""}" data-a="choose" data-i="${i}">${esc(c.label)}</button>` : "").join("");
         html = spots ? `<div class="spots">${list}</div>` : list;
       } else if (n.type === "crossExamination") {
         html = `<div class="row"><button class="step" data-a="prev" aria-label="앞 증언">◀</button><span class="count">증언 ${state.step + 1} / ${n.statements.length}</span><button class="step" data-a="next" aria-label="다음 증언">▶</button></div>
@@ -362,6 +370,7 @@
   function clockTurn([from, to], then) {
     state.locked = true;
     const start = from[0] * 60 + from[1], end = to[0] * 60 + to[1];
+    $("#line").textContent = ""; $("#name").textContent = ""; $("#acts").innerHTML = "";
     effect(`<div class="turn">${clockFace(from)}<b>${end - start}분</b></div>`, 3400);
     const svg = $("#fx .turn svg"), began = performance.now(); let ticked = -1;
     (function sweep(now) {
@@ -369,7 +378,7 @@
       const p = Math.max(0, Math.min(1, (now - began - 500) / 1500)), time = start + (end - start) * p;
       svg.querySelector(".hh").setAttribute("transform", `rotate(${time / 2} 27 39)`);
       svg.querySelector(".mm").setAttribute("transform", `rotate(${time * 6} 27 39)`);
-      if (Math.floor(p * 10) !== ticked) { ticked = Math.floor(p * 10); SOUND.play(p === 1 ? "cuckoo" : "tick"); }
+      if (Math.floor(p * 10) !== ticked) { ticked = Math.floor(p * 10); SOUND.play(p === 1 ? "cuckoo" : "tick"); if (p === 1) svg.classList.add("call"); }
       if (p < 1) requestAnimationFrame(sweep);
     })(began);
     later(() => { state.locked = false; then(); }, 3350);
@@ -427,10 +436,12 @@
   }
   const heading = (title) => `<header><h2>${title}</h2><button class="shut" data-a="close">닫기</button></header>`;
   function drawSheet() {
+    const held = document.activeElement?.closest?.("#sheet [data-a]")?.dataset;
     const el = $("#sheet"), kind = state.sheet, shelfAt = $(".shelf")?.scrollLeft || 0;
     el.hidden = false; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
+    el.setAttribute("aria-label", { ask: "처음부터 할까요?", log: "지나간 대화", menu: "메뉴" }[kind] || "사건 수첩");
     if (kind === "book" || kind === "people") {
-      const tabs = state.presenting ? `<h2>무엇을 제시할까?</h2>` : `<h2>사건 수첩</h2><button class="tab" role="tab" aria-selected="${kind === "book"}" data-a="book">증거</button><button class="tab" role="tab" aria-selected="${kind === "people"}" data-a="people">인물</button>`;
+      const tabs = state.presenting ? `<h2>무엇을 제시할까?</h2>${node().noPresent ? "" : `<span class="lamps" role="img" aria-label="남은 기회 ${state.lives}번">${lampHtml()}</span>`}` : `<h2>사건 수첩</h2><button class="tab" role="tab" aria-selected="${kind === "book"}" data-a="book">증거</button><button class="tab" role="tab" aria-selected="${kind === "people"}" data-a="people">인물</button>`;
       let body, below = "";
       if (kind === "people") {
         body = `<div class="people">${state.met.map((k) => `<div>${face(CAST[k])}<span><b>${esc(CAST[k].name)}</b><small>${esc(CAST[k].role)}</small></span></div>`).join("") || '<p class="empty">아직 만난 사람이 없다.</p>'}</div>`;
@@ -443,6 +454,8 @@
       }
       el.innerHTML = `<header>${tabs}<button class="shut" data-a="close">닫기</button></header><div class="body">${body}</div>${below}`;
       const shelf = $(".shelf"); if (shelf) { shelf.scrollLeft = shelfAt; shelf.querySelector("[aria-pressed=true]")?.scrollIntoView({ block: "nearest", inline: "nearest" }); }
+    } else if (kind === "ask") {
+      el.innerHTML = `${heading("처음부터 할까요?")}<div class="body"><p>이어서 하기의 기록이 새 게임으로 바뀝니다. 직접 저장한 칸은 그대로 남습니다.</p></div><div class="foot"><button class="big" data-a="close">그만두기</button><button class="big red" data-a="erase">처음부터 시작</button></div>`;
     } else if (kind === "log") {
       el.innerHTML = `${heading("지나간 대화")}<div class="body"><div class="past">${state.log.map((l) => `<p>${l.name ? `<b>${esc(l.name)}</b>` : ""}${esc(l.text)}</p>`).join("")}</div></div>`;
       const body = $("#sheet .body"); body.scrollTop = body.scrollHeight;
@@ -457,6 +470,7 @@
       el.innerHTML = `${heading("메뉴")}<div class="body">${choice("글자 속도", "speed", [[1, "느리게"], [2, "보통"], [3, "한 번에"]])}${choice("배경음악", "bgm", [[true, "켬"], [false, "끔"]])}${choice("효과음", "fx", [[true, "켬"], [false, "끔"]])}
         <section class="set"><h3>저장. 지금 장면은 저절로 저장됩니다.</h3>${slots}</section>${playing ? '<section class="set"><button class="link" data-a="home">타이틀로 나가기</button></section>' : ""}</div>`;
     }
+    if (held) el.querySelector(["id", "i", "name", "value"].reduce((q, k) => held[k] ? `${q}[data-${k}="${held[k]}"]` : q, `[data-a="${held.a}"]`))?.focus({ preventScroll: true });
   }
   const partOf = (id) => ({ p1: "제1부 설야", p2: "제2부 밀실", p3: "제3부 알리바이" })[String(id).split("-")[1]] || "제3부 알리바이";
   function toggle(name, on) {
@@ -467,8 +481,9 @@
   }
 
   /* ── 타이틀, 장 표지, 크레딧 ───────────────────────── */
+  let coverAt = 0;
   function cover(kind, html) {
-    clearTimeout(countdown);
+    clearTimeout(countdown); coverAt = performance.now();
     const el = $("#cover"); state.cover = kind;
     el.className = kind; el.hidden = false; el.innerHTML = html; layer();
     const canvas = el.querySelector("canvas"); if (canvas) snowfall(canvas, true);
@@ -507,16 +522,18 @@
     cover("last", `<img alt="" src="${esc(line.img)}"><p>${esc(line.text)}</p>`);
   }
   function coverTap() {
+    if (performance.now() - coverAt < 450) return; /* 연달아 눌러 크레딧이 날아가지 않게 */
     if (state.cover === "part") { const n = node(); uncover(); SOUND.play("tap"); go(n.nextStep); }
     else if (state.cover === "roll") epilogue(0);
     else if (state.cover === "last") { SOUND.play("tap"); epilogue(lastWord + 1); }
   }
 
   /* ── 입력 ──────────────────────────────────────────── */
+  let ignoreUntil = 0;
   const actions = {
     menu: () => openSheet("menu"), log: () => openSheet("log"), people: () => openSheet("people"), close: () => closeSheet(),
     book: () => openSheet("book"),
-    auto: () => { toggle("auto", !state.auto); if (state.auto) pace(); else clearTimeout(countdown); },
+    auto: () => { toggle("auto", !state.auto); pace(); },
     skip: () => {
       if (!state.skip && node().type === "dialogue" && !seen.has(String(node().nextStep))) { note("여기부터는 처음 보는 장면입니다."); return; }
       toggle("skip", !state.skip); if (state.typing) spoken(); else pace();
@@ -524,9 +541,9 @@
     choose: (el) => choose(+el.dataset.i), pick: (el) => pick(el.dataset.id), link, aim: (el) => aim(el.dataset.id), point, press,
     prev: () => { SOUND.play("tap"); move(-1); }, next: () => { SOUND.play("tap"); move(1); },
     hold: () => { state.held = !state.held; controls(); if (state.held) clearTimeout(countdown); else pace(); },
-    object: () => { if (state.reply || node().noPresent) return; if (state.typing) spoken(); state.presenting = true; openSheet("book"); },
+    object: () => { if (state.locked || state.reply || node().noPresent) return; if (state.typing) spoken(); state.presenting = true; openSheet("book"); },
     proof: (el) => { state.proof = el.dataset.id; SOUND.play("tap"); drawSheet(); },
-    present: () => { if (state.proof) present(state.proof); },
+    present: () => { if (!state.proof) return; ignoreUntil = performance.now() + 300; present(state.proof); },
     set: (el) => {
       const { name, value } = el.dataset;
       config[name] = name === "speed" ? +value : value === "true";
@@ -534,13 +551,16 @@
       if (name !== "speed") SOUND.set(name, config[name]);
       SOUND.play("tap"); drawSheet();
     },
-    save: (el) => { const ok = store.set(`${SAVE}_s${el.dataset.i}`, snapshot()); note(ok ? "저장했습니다." : "이 브라우저에서는 저장할 수 없습니다."); drawSheet(); },
-    load: (el) => restore(store.get(`${SAVE}_s${el.dataset.i}`)),
-    home, start: restart, resume: () => restore(store.get(SAVE)), retry
+    save: (el) => {
+      if (usable(store.get(`${SAVE}_s${el.dataset.i}`)) && !el.dataset.sure) { el.dataset.sure = "1"; el.textContent = "덮어쓰기"; return; }
+      const ok = store.set(`${SAVE}_s${el.dataset.i}`, snapshot()); note(ok ? "저장했습니다." : "이 브라우저에서는 저장할 수 없습니다."); drawSheet(); },
+    load: (el) => restore(store.get(`${SAVE}_s${el.dataset.i}`), true),
+    home, start: () => { if (usable(store.get(SAVE))) openSheet("ask"); else restart(); }, erase: () => { closeSheet(true); restart(); }, resume: () => restore(store.get(SAVE)), retry
   };
   document.addEventListener("pointerdown", () => { keyboard = false; });
   document.addEventListener("click", (e) => {
     SOUND.wake();
+    if (performance.now() < ignoreUntil) return; /* 두 번 누른 손가락이 아래 버튼까지 누르지 않게 */
     const hit = e.target.closest("[data-a]");
     if (hit) { if (!hit.disabled) actions[hit.dataset.a]?.(hit); return; }
     if (state.sheet) return;
@@ -553,7 +573,8 @@
     }
   });
   document.addEventListener("keydown", (e) => {
-    if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.repeat && (e.key === "Enter" || e.key === " ")) e.preventDefault();
+    if (e.isComposing || (e.repeat && (e.key === "Enter" || e.key === " ")) || e.ctrlKey || e.metaKey || e.altKey) return;
     keyboard = true;
     const enter = e.key === "Enter" || e.key === " ";
     if (state.sheet) {
@@ -571,7 +592,7 @@
     if (enter && e.target.closest?.("button")) return;
     if (enter && e.target.matches?.("rect[data-a]")) { e.preventDefault(); actions.aim(e.target); return; }
     if (state.cover) { if (enter) { e.preventDefault(); coverTap(); } return; }
-    if (enter) { e.preventDefault(); if (!e.repeat && !(node().type === "debate" && !state.reply && !state.typing)) advance(); return; }
+    if (enter) { e.preventDefault(); if (!(node().type === "debate" && !state.reply && !state.typing)) advance(); return; }
     if (node().statements && e.key === "ArrowRight") move(1);
     if (node().statements && e.key === "ArrowLeft") move(-1);
     if (e.key === "c" || e.key === "C") openSheet("book");

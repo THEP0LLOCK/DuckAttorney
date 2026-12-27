@@ -7,7 +7,7 @@
 
   function audio() {
     if (!ctx) { const Ctx = window.AudioContext || window.webkitAudioContext; if (Ctx) ctx = new Ctx(); }
-    if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+    if (ctx && ctx.state !== "running") ctx.resume().catch(() => {});
     return ctx;
   }
   /* 음 하나: 높이(Hz), 시작(초), 길이(초), 크기, 파형, 끝 높이 */
@@ -50,14 +50,24 @@
   function play(name) {
     if (!fxOn) return;
     const make = bank[alias[name] || name];
-    try { if (make && audio() && ctx.state !== "suspended") make(); } catch (error) { /* 소리는 없어도 된다 */ }
+    try { if (make && audio() && ctx.state === "running") make(); } catch (error) { /* 소리는 없어도 된다 */ }
+  }
+  /* 아이폰은 audio.volume 을 무시하므로 Web Audio 의 음량 조절을 거친다. */
+  function route(el) {
+    if (el.amp || !ctx || !location.protocol.startsWith("http")) return;
+    el.amp = ctx.createGain(); el.amp.gain.value = 0; el.volume = 1;
+    ctx.createMediaElementSource(el).connect(el.amp).connect(ctx.destination);
+  }
+  function volume(el, value) {
+    if (el.amp) el.amp.gain.value = value; else el.volume = value;
+    el.level = value;
   }
   function fade(el, to, ms, done) {
-    const from = el.volume, began = performance.now();
+    const from = el.level, began = performance.now();
     clearInterval(el.fader);
     el.fader = setInterval(() => {
       const p = Math.min(1, (performance.now() - began) / ms);
-      el.volume = from + (to - from) * p;
+      volume(el, from + (to - from) * p);
       if (p === 1) { clearInterval(el.fader); if (done) done(); }
     }, 40);
   }
@@ -71,13 +81,15 @@
     const info = next && (window.SCENARIO_BGM_TRACKS || {})[next];
     if (!info || missing.has(next)) return;
     const el = new Audio(info.src);
-    el.loop = true; el.volume = 0; el.full = info.volume;
+    el.loop = true;
+    route(el); volume(el, 0); el.full = info.volume;
     el.addEventListener("error", () => missing.add(next));
     track = el;
-    if (bgmOn) el.play().then(() => fade(el, el.full, info.fadeIn || 500)).catch(() => {});
+    if (bgmOn) el.play().then(() => track === el ? fade(el, el.full, info.fadeIn || 500) : el.pause()).catch(() => {});
   }
   function wake() {
     audio();
+    if (track) route(track);
     if (track && track.paused && bgmOn) track.play().then(() => { if (track) fade(track, track.full, 400); }).catch(() => {});
   }
   document.addEventListener("visibilitychange", () => {
