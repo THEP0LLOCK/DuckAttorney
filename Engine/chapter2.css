@@ -5,7 +5,7 @@
   --myeongjo:"Nanum Myeongjo",AppleMyungjo,Batang,serif;
   color-scheme:dark;
 }
-html{font-size:clamp(9px,min(1.25vw,1.95dvh),40px)}
+html{font-size:clamp(9px,min(1.25vw,1.95dvh),40px);-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#000}
@@ -59,7 +59,7 @@ kbd{display:none;padding:.1rem .5rem .15rem;border-radius:.3rem;background:#fff;
 .gauge.hurt{animation:shake .4s}
 
 /* ── 대사창 ───────────────────────────────── */
-#talk{position:absolute;z-index:5;left:.4rem;right:.4rem;bottom:.4rem;height:calc(13.6rem + env(safe-area-inset-bottom));padding:2.3rem 5.6rem 1rem;background:linear-gradient(#0b1430,#04060f);border:.2rem solid var(--silver);box-shadow:inset 0 0 0 .16rem #04060f,inset 0 0 0 .26rem #7d8793,0 0 0 .14rem #04060f;border-radius:.5rem;cursor:pointer}
+#talk{position:absolute;z-index:5;left:calc(.4rem + env(safe-area-inset-left));right:calc(.4rem + env(safe-area-inset-right));bottom:.4rem;height:calc(13.6rem + env(safe-area-inset-bottom));padding:2.3rem 5.6rem 1rem;background:linear-gradient(#0b1430,#04060f);border:.2rem solid var(--silver);box-shadow:inset 0 0 0 .16rem #04060f,inset 0 0 0 .26rem #7d8793,0 0 0 .14rem #04060f;border-radius:.5rem;cursor:pointer}
 #line{font-size:2.35rem;line-height:1.42;white-space:pre-line;text-shadow:.1rem .1rem 0 #000}
 #line .rest{opacity:0}
 #line.testimony{color:#5fe07a}
@@ -209,33 +209,108 @@ kbd{display:none;padding:.1rem .5rem .15rem;border-radius:.3rem;background:#fff;
   .poster{height:min(52rem,58dvh)}
   .keys{width:26rem}
 }
-/* 휴대폰은 기준이 아니지만 글이 읽히고 눌릴 만큼은 맞춘다. */
+/* ── 휴대폰 세로 ───────────────────────────
+   메뉴 줄을 대사창 맨 아래로 내려 엄지로 누르게 한다. */
 @media (orientation:portrait) and (max-width:560px){
-  html{font-size:9.5px}
-  #talk{height:17.6rem;padding:2.4rem 2.6rem 1rem}
-  .statement{padding-inline:4.6rem!important}
-  #cast{bottom:16rem}
+  html{font-size:clamp(8.5px,2.44vw,11px)}
+  #talk{height:calc(18.6rem + env(safe-area-inset-bottom));padding:2.3rem 2.4rem 0}
+  .statement{padding-inline:4.8rem!important}
+  #line{font-size:2rem;line-height:1.5}
+  #prev,#next{width:4.6rem;bottom:calc(5rem + env(safe-area-inset-bottom))}
+  #count{right:4.8rem;bottom:calc(5.1rem + env(safe-area-inset-bottom))}
+  #caret{bottom:calc(5.9rem + env(safe-area-inset-bottom))}
+  #tabs{left:.5rem;right:.5rem;bottom:calc(.5rem + env(safe-area-inset-bottom));gap:.3rem}
+  #tabs button{flex:1;min-width:0;min-height:4.5rem;padding:0;background:#17223f;font-size:1.5rem}
+  #tabs button[aria-pressed=true]{background:var(--gold)}
+  #cast,#cast.crowd{bottom:calc(18rem + env(safe-area-inset-bottom))}
   #cast img{height:auto;max-height:100%}
   #cast .who{max-width:none}
-  #cast.crowd{bottom:16rem}
-  #line{font-size:2rem;line-height:1.5}
-  #acts{bottom:22rem}
-  #acts.board{bottom:22rem}
+  #acts,#acts.board{bottom:calc(21.4rem + env(safe-area-inset-bottom))}
   .clues,#acts.many{grid-template-columns:1fr 1fr;gap:.8rem}
   .plate{padding-inline:1rem}
+  .list .plate,.many .plate{min-height:4.7rem}
   #top{gap:.8rem}
-  #top .plate{min-width:10.5rem}
+  #top .plate{min-width:10.5rem;min-height:4.7rem}
   .gauge{width:9rem}
   .plan{height:auto;width:100%}
-  .detail{flex-direction:column;height:auto}
-  .photo{width:100%;height:19rem}
-  .photo.person{height:20rem}
-  .about{overflow:visible}
+  .binder:has(.detail){height:100%}
+  .binder:has(.detail) .body{flex:1;display:flex;flex-direction:column;min-height:0}
+  .detail{flex:1;flex-direction:column;gap:1rem;height:auto;min-height:0}
+  .photo{width:100%;height:auto;flex:0 1 clamp(11rem,24dvh,20rem)}
+  .photo.person{align-self:center;width:20rem;flex:none;height:20rem}
+  .photo .face{width:20rem}
+  .slots{flex:none}
   .slots>div>*{height:5.4rem}
-  .binder footer .plate{min-width:0;flex:1}
+  .slots .face{width:5.4rem}
+  .turn{width:3rem}
+  .binder footer .plate{min-width:0;min-height:4.7rem;flex:1}
+  .over #talk{padding-bottom:calc(5.8rem + env(safe-area-inset-bottom))}
   .set{flex-wrap:wrap}
   .set h3{width:100%}
-  .set .plate{flex:1;min-width:0}
+  .set .plate{flex:1;min-width:0;min-height:4.4rem}
+}
+/* ── 휴대폰 가로 ───────────────────────────
+   높이가 모자라므로 메뉴 줄을 오른쪽에 세로로 세우고 대사창을 낮춘다. */
+@media (orientation:landscape) and (max-height:500px){
+  html{font-size:clamp(8.5px,min(2.5dvh,1.3vw),11px)}
+  #top{top:calc(.8rem + env(safe-area-inset-top));left:calc(1rem + env(safe-area-inset-left));right:calc(1rem + env(safe-area-inset-right));gap:1rem}
+  #top .plate{min-width:13rem;min-height:4.6rem;font-size:1.9rem}
+  .gauge{width:15rem}
+  #talk{height:calc(10.8rem + env(safe-area-inset-bottom));padding:1.8rem 5.6rem 0}
+  #line{font-size:2rem;line-height:1.4}
+  #line.title{padding-top:.8rem}
+  #name{top:-1.9rem;left:2.4rem}
+  #count{bottom:.3rem}
+  #tabs{right:.6rem;bottom:calc(100% + .6rem);flex-direction:column}
+  #tabs button{min-width:7rem;min-height:4.3rem;padding:0 .4rem}
+  #cast{inset:1rem 0 10rem}
+  #cast.crowd{inset:5.5rem calc(8rem + env(safe-area-inset-right)) 10rem calc(1rem + env(safe-area-inset-left))}
+  #cast .call{height:94%;margin-top:1rem}
+  #acts,#acts.board{top:calc(5.8rem + env(safe-area-inset-top));bottom:calc(11.6rem + env(safe-area-inset-bottom));left:calc(8.4rem + env(safe-area-inset-left));right:calc(8.4rem + env(safe-area-inset-right));gap:.6rem;padding:.3rem}
+  #acts.list:not(.board){display:grid;grid-template-columns:repeat(2,minmax(0,27rem));align-content:safe center;justify-content:center;gap:.8rem 1.2rem}
+  #acts.list .plate{width:auto}
+  #acts.list:not(.board) .plate:last-child:nth-child(odd){grid-column:1/-1}
+  #acts.many{grid-template-columns:repeat(3,minmax(0,1fr));align-content:safe center;gap:.7rem .8rem}
+  .many .plate{min-height:4.5rem;padding-inline:.8rem;font-size:1.65rem}
+  .many .plate:last-child:nth-child(odd){grid-column:auto}
+  .board h3{padding:.1rem 2rem .2rem;font-size:1.6rem}
+  .clues{gap:.6rem 1rem}
+  .clues .plate{min-height:4.5rem;font-size:1.65rem}
+  .board>.plate{min-height:4.3rem}
+  #acts.board:has(.plan){display:grid;grid-template:1fr auto auto 1fr/minmax(0,auto) 21rem;justify-content:center;gap:1rem 1.4rem;top:calc(.6rem + env(safe-area-inset-top));left:calc(1rem + env(safe-area-inset-left))}
+  .board .plan{grid-area:1/1/-1/2;align-self:center;height:auto;max-height:100%;width:100%}
+  .board:has(.plan) h3{grid-area:2/2;justify-self:center}
+  .board:has(.plan)>.plate{grid-area:3/2;min-width:0;padding-inline:.8rem}
+  #fx .got{top:6rem;padding:.9rem}
+  #fx .got img{width:15rem;height:10.6rem}
+  #note{top:6rem}
+  .over #talk{min-height:5.6rem;height:auto}
+  #line .over{top:4dvh;font-size:11rem}
+  #sheet{padding-block:calc(.6rem + env(safe-area-inset-top)) calc(.6rem + env(safe-area-inset-bottom))}
+  .binder header{padding:.2rem 1.4rem .3rem}
+  .binder h2{font-size:1.8rem}
+  .binder .body{padding:1rem 1.4rem}
+  .binder footer{padding:0 1.4rem .9rem}
+  .binder footer .plate{min-height:4.3rem}
+  .binder:has(.detail){height:100%}
+  .binder:has(.detail) .body{flex:1;display:flex;flex-direction:column;min-height:0}
+  .detail{flex:1;height:auto;min-height:0;gap:1.2rem}
+  .photo{width:24rem}
+  .photo.person{width:18rem;place-items:start center;justify-content:center}
+  .photo .face{width:21rem}
+  .about p{font-size:1.55rem;padding-top:.6rem}
+  .slots{flex:none;margin-top:.9rem}
+  .slots>div>*{height:4.7rem}
+  .slots .face{width:4.7rem}
+  .turn{height:4.7rem}
+  .set .plate{min-height:4.2rem}
+  #cover.home{gap:5rem;padding:1rem}
+  .poster{height:calc(100dvh - 2.4rem)}
+  .poster p{bottom:5.6rem;font-size:1.5rem}
+  .poster h1{bottom:1.6rem;font-size:2.9rem}
+  .keys{gap:1rem}
+  #cover.last img{bottom:8.4rem;height:calc(100% - 9rem)}
+  #cover.last p{height:8.4rem;padding:1rem 3rem;font-size:1.9rem}
 }
 
 @keyframes appear{from{opacity:0}}
